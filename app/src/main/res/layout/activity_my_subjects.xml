@@ -2,102 +2,179 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
     android:fitsSystemWindows="true"
-    android:background="#F3F5F9">
+    android:background="#F3F6FC">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="18dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="My Subjects"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:background="#17365D"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📚 My Subjects"
+                android:textColor="#FFFFFF"
+                android:textSize="27sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Organize and manage your university subjects"
+                android:textColor="#DCE8F7"
+                android:textSize="14sp"
+                android:layout_marginTop="7dp" />
+
+        </LinearLayout>
+
+        <!-- Add Subject Form -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:layout_marginTop="20dp"
+            android:background="#FFFFFF"
+            android:elevation="3dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="➕ Add New Subject"
+                android:textColor="#17365D"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Subject Name"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etSubjectName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter subject name"
+                android:inputType="textCapSentences"
+                android:padding="12dp"
+                android:backgroundTint="#AAB9CC"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="13dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Doctor Name"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etDoctorName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter doctor name"
+                android:inputType="textCapWords"
+                android:padding="12dp"
+                android:backgroundTint="#AAB9CC"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="13dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Credit Hours"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etCreditHours"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter credit hours"
+                android:inputType="number"
+                android:padding="12dp"
+                android:backgroundTint="#AAB9CC"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="13dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Section"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etSection"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter section"
+                android:inputType="text"
+                android:padding="12dp"
+                android:backgroundTint="#AAB9CC"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="13dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Room"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etRoom"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter room number"
+                android:inputType="text"
+                android:padding="12dp"
+                android:backgroundTint="#AAB9CC"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="18dp" />
+
+            <Button
+                android:id="@+id/btnAddSubject"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="＋ Add Subject"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#17365D" />
+
+        </LinearLayout>
+
+        <!-- Subject List -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📖 My Subject List"
             android:textColor="#17365D"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Manage your university subjects"
-            android:textColor="#777777"
-            android:textSize="14sp"
-            android:layout_marginBottom="24dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Add New Subject"
-            android:textColor="#17365D"
-            android:textSize="20sp"
+            android:textSize="21sp"
             android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
-
-        <EditText
-            android:id="@+id/etSubjectName"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Subject Name"
-            android:inputType="textCapSentences"
-            android:padding="12dp"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/etDoctorName"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Doctor Name"
-            android:inputType="textCapWords"
-            android:padding="12dp"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/etCreditHours"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Credit Hours"
-            android:inputType="number"
-            android:padding="12dp"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/etSection"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Section"
-            android:inputType="text"
-            android:padding="12dp"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/etRoom"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Room"
-            android:inputType="text"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/btnAddSubject"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="Add Subject"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#17365D" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="My Subject List"
-            android:textColor="#17365D"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="14dp" />
 
         <LinearLayout
             android:id="@+id/subjectsContainer"
@@ -105,16 +182,17 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
-
+        <!-- Back Button -->
         <Button
             android:id="@+id/btnBackHome"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="52dp"
             android:text="← Back to Home"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#17365D"
+            android:textColor="#17365D"
+            android:textStyle="bold"
+            android:backgroundTint="#DCE6F3"
+            android:layout_marginTop="12dp"
             android:layout_marginBottom="20dp" />
-
 
     </LinearLayout>
 

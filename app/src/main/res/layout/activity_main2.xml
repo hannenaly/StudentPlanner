@@ -2,8 +2,9 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:background="#F3F5F9">
+    android:background="#F3F6FC"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,182 +12,243 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- Header -->
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Add New Task"
+            android:text="My Tasks 📋"
+            android:textColor="#17365D"
             android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="#17365D"
-            android:layout_marginBottom="25dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Task Name"
-            android:textColor="#17365D"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/etTaskName"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Enter task name"
-            android:textColor="#17365D"
-            android:textColorHint="#888888"
-            android:inputType="textCapSentences"
-            android:imeOptions="actionNext"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Duration (Hours)"
-            android:textColor="#17365D"
-            android:textStyle="bold"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/etDuration"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Example: 2"
-            android:textColor="#17365D"
-            android:textColorHint="#888888"
-            android:inputType="numberDecimal"
-            android:imeOptions="actionDone"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
-
-        <!-- Start Time -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Start Time"
-            android:textColor="#17365D"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
-
-        <Button
-            android:id="@+id/btnStartTime"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="Select Start Time"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#17365D"
-            android:layout_marginBottom="12dp" />
-
-        <!-- End Time -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="End Time"
-            android:textColor="#17365D"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
-
-        <Button
-            android:id="@+id/btnEndTime"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="Select End Time"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#17365D"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Due Date"
-            android:textColor="#17365D"
-            android:textStyle="bold"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="4dp" />
-
-        <Button
-            android:id="@+id/btnSelectDate"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="Select Date"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#17365D"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Reminder"
-            android:textColor="#17365D"
             android:textStyle="bold" />
 
-        <Spinner
-            android:id="@+id/spReminder"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginBottom="12dp" />
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Priority"
-            android:textColor="#17365D"
-            android:textStyle="bold"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="4dp" />
+            android:text="Tell us what you need to study."
+            android:textColor="#718096"
+            android:textSize="14sp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="22dp" />
 
-        <RadioGroup
-            android:id="@+id/rgPriority"
+        <!-- Add Task Card -->
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="12dp">
+            android:padding="18dp"
+            android:background="#FFFFFF"
+            android:elevation="4dp">
 
-            <RadioButton
-                android:id="@+id/rbHigh"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="High" />
+                android:text="✨ Create New Study Task"
+                android:textColor="#17365D"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="18dp" />
 
-            <RadioButton
-                android:id="@+id/rbMedium"
+            <!-- Task Name -->
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Medium"
-                android:checked="true" />
+                android:text="Task Name"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
 
-            <RadioButton
-                android:id="@+id/rbLow"
+            <EditText
+                android:id="@+id/etTaskName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Example: Study Chapter 2"
+                android:textColor="#17365D"
+                android:textColorHint="#9AA5B5"
+                android:inputType="textCapSentences"
+                android:padding="12dp"
+                android:backgroundTint="#B8C8E0"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Subject -->
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Low" />
+                android:text="📚 Subject"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
 
-        </RadioGroup>
+            <Spinner
+                android:id="@+id/spSubject"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:backgroundTint="#B8C8E0"
+                android:layout_marginBottom="16dp" />
 
-        <Button
-            android:id="@+id/btnSaveTask"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="Add Task"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#17365D"
-            android:layout_marginTop="10dp" />
+            <!-- Task Type -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📌 Task Type"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <Spinner
+                android:id="@+id/spTaskType"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:backgroundTint="#B8C8E0"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Quantity -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Number of Lectures / Sheets"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etTaskCount"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Example: 2 (default is 1)"
+                android:textColor="#17365D"
+                android:textColorHint="#9AA5B5"
+                android:inputType="number"
+                android:padding="12dp"
+                android:backgroundTint="#B8C8E0"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Related File -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📎 Related Study File (Optional)"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <Spinner
+                android:id="@+id/spRelatedFile"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:backgroundTint="#B8C8E0"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Deadline -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📅 Deadline"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <Button
+                android:id="@+id/btnSelectDate"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Select Deadline"
+                android:textAllCaps="false"
+                android:textColor="#17365D"
+                android:backgroundTint="#EAF0FC"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Priority -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⭐ Priority"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/rgPriority"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbHigh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔴 High"
+                    android:textColor="#C0392B" />
+
+                <RadioButton
+                    android:id="@+id/rbMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🟠 Medium"
+                    android:textColor="#B7791F"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rbLow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🟢 Low"
+                    android:textColor="#267348" />
+
+            </RadioGroup>
+
+            <!-- Reminder -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔔 Reminder"
+                android:textColor="#344563"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <Spinner
+                android:id="@+id/spReminder"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:backgroundTint="#B8C8E0"
+                android:layout_marginBottom="18dp" />
+
+            <!-- Save Button -->
+
+            <Button
+                android:id="@+id/btnSaveTask"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="＋ Add Study Task"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#17365D" />
+
+        </LinearLayout>
+
+        <!-- Task List -->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="My Task List"
+            android:text="📋 My Study Tasks"
             android:textColor="#17365D"
-            android:textSize="20sp"
+            android:textSize="21sp"
             android:textStyle="bold"
             android:layout_marginTop="28dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="14dp" />
 
         <LinearLayout
             android:id="@+id/tasksContainer"
@@ -194,11 +256,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
+        <!-- Back Button -->
+
         <Button
             android:id="@+id/btnBackHome"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="52dp"
             android:text="← Back to Home"
+            android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:backgroundTint="#17365D"
             android:layout_marginTop="20dp"

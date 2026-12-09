@@ -1,7 +1,3 @@
-
-
-
-
 package com.example.studentplanner;
 
 import android.content.Intent;
@@ -19,15 +15,15 @@ import org.json.JSONException;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button MyTasks, MySubjects, Exams, StudyHub;
+    Button MyTasks, MySubjects, Exams, SmartStudyPlanner;
     TextView tvTasksCount, tvSubjectsCount;
 
     DrawerLayout drawerLayout;
 
     TextView btnOpenDrawer;
     TextView navHome, navSubjects, navTasks;
-    TextView navExams, navStudyHub, navAbout, navTimer;
-    TextView navStatistics;
+    TextView navExams, navSmartStudyPlanner, navAbout, navTimer;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
         MyTasks = findViewById(R.id.MyTasks);
         MySubjects = findViewById(R.id.MySubjects);
         Exams = findViewById(R.id.Exams);
-        StudyHub = findViewById(R.id.StudyHub);
+        SmartStudyPlanner = findViewById(R.id.StudyHub);
 
         tvTasksCount = findViewById(R.id.tvTasksCount);
         tvSubjectsCount = findViewById(R.id.tvSubjectsCount);
@@ -50,10 +46,10 @@ public class MainActivity extends AppCompatActivity {
         navSubjects = findViewById(R.id.navSubjects);
         navTasks = findViewById(R.id.navTasks);
         navExams = findViewById(R.id.navExams);
-        navStudyHub = findViewById(R.id.navStudyHub);
+        navSmartStudyPlanner = findViewById(R.id.navSmartStudyPlanner);
         navAbout = findViewById(R.id.navAbout);
         navTimer = findViewById(R.id.navTimer);
-        navStatistics = findViewById(R.id.navStatistics);
+
 
         btnOpenDrawer.setOnClickListener(v -> {
             drawerLayout.openDrawer(findViewById(R.id.navigationDrawer));
@@ -63,11 +59,12 @@ public class MainActivity extends AppCompatActivity {
 
         MySubjects.setOnClickListener(v -> openSubjects());
 
-        Exams.setOnClickListener(v ->
-                Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
-        );
+        Exams.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, Exams.class);
+            startActivity(intent);
+        });
 
-        StudyHub.setOnClickListener(v -> openStudyHub(false));
+        SmartStudyPlanner.setOnClickListener(v -> openSmartStudyPlanner(false));
 
         navHome.setOnClickListener(v -> {
             drawerLayout.closeDrawers();
@@ -84,24 +81,24 @@ public class MainActivity extends AppCompatActivity {
         });
 
         navExams.setOnClickListener(v -> {
-            drawerLayout.closeDrawers();
-            Toast.makeText(this, "Exams - Coming Soon", Toast.LENGTH_SHORT).show();
+            drawerLayout.closeDrawer(
+                    findViewById(R.id.navigationDrawer)
+            );
+
+            Intent intent = new Intent(MainActivity.this, Exams.class);
+            startActivity(intent);
         });
 
-        navStudyHub.setOnClickListener(v -> {
+        navSmartStudyPlanner.setOnClickListener(v -> {
             drawerLayout.closeDrawers();
-            openStudyHub(false);
+            openSmartStudyPlanner(false);
         });
 
         navTimer.setOnClickListener(v -> {
             drawerLayout.closeDrawers();
-            openStudyHub(true);
+            openSmartStudyPlanner(true);
         });
 
-        navStatistics.setOnClickListener(v -> {
-            drawerLayout.closeDrawers();
-            openStatistics();
-        });
 
         navAbout.setOnClickListener(v -> {
             drawerLayout.closeDrawers();
@@ -119,16 +116,12 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private void openStudyHub(boolean openTimer) {
-        Intent intent = new Intent(MainActivity.this, StudyHub.class);
+    private void openSmartStudyPlanner(boolean openTimer) {
+        Intent intent = new Intent(MainActivity.this, SmartStudyPlanner.class);
         intent.putExtra("open_timer", openTimer);
         startActivity(intent);
     }
 
-    private void openStatistics() {
-        Intent intent = new Intent(MainActivity.this, StudyStatistics.class);
-        startActivity(intent);
-    }
 
     private void updateTaskCount() {
         SharedPreferences prefs = getSharedPreferences("MyTasks", MODE_PRIVATE);

@@ -9,24 +9,28 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp"
-        android:gravity="center_vertical">
+        android:padding="20dp">
+
+        <!-- Header -->
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Subject Details"
+            android:text="📚 Subject Details"
             android:textColor="#17365D"
-            android:textSize="28sp"
+            android:textSize="27sp"
             android:textStyle="bold" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Your subject information"
+            android:text="Manage your subject and study materials"
             android:textColor="#777777"
             android:textSize="14sp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Subject Information -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -104,14 +108,149 @@
 
         </LinearLayout>
 
+        <!-- Study Materials Header -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📂 Study Materials"
+            android:textColor="#17365D"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Keep all your course files organized in one place."
+            android:textColor="#777777"
+            android:textSize="13sp"
+            android:layout_marginBottom="18dp" />
+
+        <!-- Lectures -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp"
+            android:background="#EAF0FC"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🎓 Lectures"
+                android:textColor="#17365D"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnAddLectures"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="＋ Add Lecture File"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#17365D"
+                android:layout_marginTop="10dp" />
+
+            <LinearLayout
+                android:id="@+id/lecturesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+        <!-- Sheets and Assignments -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp"
+            android:background="#E8F8F5"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📝 Sheets &amp; Assignments"
+                android:textColor="#17365D"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnAddSheets"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="＋ Add Sheet / Assignment"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#17365D"
+                android:layout_marginTop="10dp" />
+
+            <LinearLayout
+                android:id="@+id/sheetsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+        <!-- References -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp"
+            android:background="#FFF6DF"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📖 References"
+                android:textColor="#17365D"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnAddReferences"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="＋ Add Reference File"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#17365D"
+                android:layout_marginTop="10dp" />
+
+            <LinearLayout
+                android:id="@+id/referencesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+        <!-- Back Button -->
+
         <Button
             android:id="@+id/btnBack"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="20dp"
             android:backgroundTint="#17365D"
             android:text="← Back to Subjects"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false" />
 
     </LinearLayout>
 

@@ -264,7 +264,7 @@
                         android:layout_height="110dp"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:text="Study Hub"
+                        android:text="Smart Study"
                         android:textColor="@color/white"
                         android:textSize="14sp"
                         android:textStyle="bold"
@@ -423,7 +423,7 @@
                         android:focusable="true"/>
 
                     <TextView
-                        android:id="@+id/navStudyHub"
+                        android:id="@+id/navSmartStudyPlanner"
                         android:layout_width="0dp"
                         android:layout_height="100dp"
                         android:layout_margin="4dp"
@@ -432,7 +432,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
-                        android:text="📅&#10;Study Hub"
+                        android:text="📅&#10;Smart Study"
                         android:textColor="#17365D"
                         android:textSize="14sp"
                         android:textStyle="bold" />

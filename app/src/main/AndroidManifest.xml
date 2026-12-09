@@ -39,24 +39,29 @@
             android:name=".SubjectDetails"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".AddNewTask"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+
 
         <receiver
             android:name=".TaskReminderreceiver"
             android:enabled="true"
             android:exported="false" />
 
+
+
         <activity
-            android:name=".StudyHub"
+            android:name=".Exams"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".StudyStatistics"
+            android:name=".SmartStudyPlanner"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+
+        <activity
+            android:name=".StudyScheduleActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
