@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F7F8FC">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nearby Places"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#17365D"
+        android:gravity="center"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Find libraries and cafes around your location"
+        android:textSize="15sp"
+        android:textColor="#666666"
+        android:gravity="center"
+        android:layout_marginBottom="35dp"/>
+
+    <Button
+        android:id="@+id/btnLibraries"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="📚  Libraries"
+        android:textSize="18sp"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#17365D"
+        android:layout_marginBottom="18dp"/>
+
+    <Button
+        android:id="@+id/btnCafes"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="☕  Cafes"
+        android:textSize="18sp"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#168C83"/>
+
+</LinearLayout>

@@ -3,54 +3,69 @@ package com.example.studentplanner;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.ClipData;
+import android.content.res.ColorStateList;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Base64;
+import android.os.Environment;
+import android.provider.OpenableColumns;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.nio.charset.StandardCharsets;
+import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
 public class SubjectDetails extends AppCompatActivity {
 
-    TextView tvSubjectName, tvDoctorName;
-    TextView tvCreditHours, tvSection, tvRoom;
+    private TextView tvSubjectName, tvDoctorName, tvCreditHours;
+    private TextView tvSection, tvRoom;
 
-    Button btnBack;
-    Button btnAddLectures, btnAddSheets, btnAddReferences;
+    private Button btnBack, btnAddLectures;
+    private Button btnAddSheets, btnAddReferences;
+    private Button btnTakePhoto, btnTakeVideo;
 
-    LinearLayout lecturesContainer;
-    LinearLayout sheetsContainer;
-    LinearLayout referencesContainer;
+    private LinearLayout lecturesContainer;
+    private LinearLayout sheetsContainer;
+    private LinearLayout referencesContainer;
 
-    SharedPreferences filePreferences;
+    private SharedPreferences filePreferences;
 
-    String subjectName;
-    String selectedCategory;
+    private String subjectName;
+    private String selectedCategory;
 
     private static final int PICK_FILE = 100;
+
+    private Uri photoUri;
+
+    private ActivityResultLauncher<Uri> cameraLauncher;
+    private ActivityResultLauncher<Intent> videoLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_my_subject_details);
 
+        // Bind views
         tvSubjectName = findViewById(R.id.tvSubjectName);
         tvDoctorName = findViewById(R.id.tvDoctorName);
         tvCreditHours = findViewById(R.id.tvCreditHours);
@@ -58,15 +73,17 @@ public class SubjectDetails extends AppCompatActivity {
         tvRoom = findViewById(R.id.tvRoom);
 
         btnBack = findViewById(R.id.btnBack);
-
         btnAddLectures = findViewById(R.id.btnAddLectures);
         btnAddSheets = findViewById(R.id.btnAddSheets);
         btnAddReferences = findViewById(R.id.btnAddReferences);
+        btnTakePhoto = findViewById(R.id.btnTakePhoto);
+        btnTakeVideo = findViewById(R.id.btnTakeVideo);
 
         lecturesContainer = findViewById(R.id.lecturesContainer);
         sheetsContainer = findViewById(R.id.sheetsContainer);
         referencesContainer = findViewById(R.id.referencesContainer);
 
+        // Get subject information
         subjectName = getIntent().getStringExtra("subjectName");
 
         String doctorName = getIntent().getStringExtra("doctorName");
@@ -75,49 +92,121 @@ public class SubjectDetails extends AppCompatActivity {
         String room = getIntent().getStringExtra("room");
 
         if (subjectName == null) {
-            subjectName = "Subject";
+            subjectName = "";
         }
 
         tvSubjectName.setText(subjectName);
-        tvDoctorName.setText("👨‍🏫 Doctor: " + doctorName);
-        tvCreditHours.setText("⏰ Credit Hours: " + creditHours);
-        tvSection.setText("📖 Section: " + section);
-        tvRoom.setText("📍 Room: " + room);
+        tvDoctorName.setText("Doctor: " + safeText(doctorName));
+        tvCreditHours.setText("Credit Hours: " + safeText(creditHours));
+        tvSection.setText("Section: " + safeText(section));
+        tvRoom.setText("Room: " + safeText(room));
 
         filePreferences = getSharedPreferences(
                 "SubjectFiles",
                 MODE_PRIVATE
         );
 
+        // Photo camera launcher
+        cameraLauncher = registerForActivityResult(
+                new ActivityResultContracts.TakePicture(),
+                success -> {
+                    if (success && photoUri != null) {
+
+                        String photoName = "Photo_" +
+                                getTimestamp() + ".jpg";
+
+                        saveFile(
+                                photoUri,
+                                photoName,
+                                "References"
+                        );
+
+                    } else {
+                        Toast.makeText(
+                                this,
+                                "Photo was not saved",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                }
+        );
+
+        // Video camera launcher
+        videoLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK &&
+                            photoUri != null) {
+
+                        String videoName = "Video_" +
+                                getTimestamp() + ".mp4";
+
+                        saveFile(
+                                photoUri,
+                                videoName,
+                                "References"
+                        );
+
+                    } else {
+                        Toast.makeText(
+                                this,
+                                "Video was not saved",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                }
+        );
+
+        // Button listeners
         btnBack.setOnClickListener(v -> finish());
 
-        btnAddLectures.setOnClickListener(v -> openFilePicker("Lectures"));
+        btnAddLectures.setOnClickListener(v ->
+                openFilePicker("Lectures"));
 
         btnAddSheets.setOnClickListener(v ->
-                openFilePicker("Sheets & Assignments"));
+                openFilePicker("Sheets"));
 
         btnAddReferences.setOnClickListener(v ->
                 openFilePicker("References"));
 
+        btnTakePhoto.setOnClickListener(v -> takePhoto());
+
+        btnTakeVideo.setOnClickListener(v -> takeVideo());
+
         loadFiles();
     }
 
+    private String safeText(String value) {
+        return value == null ? "" : value;
+    }
+
+    private String getTimestamp() {
+        return new SimpleDateFormat(
+                "yyyyMMdd_HHmmss",
+                Locale.getDefault()
+        ).format(new Date());
+    }
+
+    // Get a unique key for each subject
     private String getSubjectKey() {
 
-        String encoded = Base64.encodeToString(
-                subjectName.getBytes(StandardCharsets.UTF_8),
-                Base64.URL_SAFE | Base64.NO_WRAP
+        String encoded = android.util.Base64.encodeToString(
+                subjectName.getBytes(
+                        java.nio.charset.StandardCharsets.UTF_8
+                ),
+                android.util.Base64.URL_SAFE |
+                        android.util.Base64.NO_WRAP
         );
 
         return "files_" + encoded;
     }
 
+    // Open file picker
     private void openFilePicker(String category) {
 
         selectedCategory = category;
 
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("*/*");
 
@@ -130,8 +219,10 @@ public class SubjectDetails extends AppCompatActivity {
                 }
         );
 
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        intent.addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION |
+                        Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+        );
 
         startActivityForResult(intent, PICK_FILE);
     }
@@ -144,65 +235,64 @@ public class SubjectDetails extends AppCompatActivity {
     ) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == PICK_FILE && resultCode == RESULT_OK
-                && data != null) {
+        if (requestCode == PICK_FILE &&
+                resultCode == RESULT_OK &&
+                data != null) {
 
-            Uri fileUri = data.getData();
+            Uri uri = data.getData();
 
-            if (fileUri == null) {
-                return;
+            if (uri != null) {
+
+                String fileName = getFileName(uri);
+
+                if (isSupportedFile(fileName)) {
+
+                    try {
+                        getContentResolver().takePersistableUriPermission(
+                                uri,
+                                Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        );
+                    } catch (Exception ignored) {
+                    }
+
+                    saveFile(uri, fileName, selectedCategory);
+
+                } else {
+                    Toast.makeText(
+                            this,
+                            "Only PDF, PPTX and DOCX files are supported",
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
             }
-
-            String fileName = getFileName(fileUri);
-
-            if (!isSupportedFile(fileName)) {
-
-                Toast.makeText(
-                        this,
-                        "Please select PDF, PPTX or DOCX",
-                        Toast.LENGTH_LONG
-                ).show();
-
-                return;
-            }
-
-            try {
-
-                getContentResolver().takePersistableUriPermission(
-                        fileUri,
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION
-                );
-
-            } catch (SecurityException e) {
-                e.printStackTrace();
-            }
-
-            saveFile(fileUri, fileName, selectedCategory);
         }
     }
 
+    // Get file name
     private String getFileName(Uri uri) {
 
         String result = "Unknown File";
 
-        android.database.Cursor cursor = getContentResolver()
-                .query(uri, null, null, null, null);
+        Cursor cursor = getContentResolver().query(
+                uri,
+                null,
+                null,
+                null,
+                null
+        );
 
         if (cursor != null) {
-
             try {
-
                 if (cursor.moveToFirst()) {
 
-                    int index = cursor.getColumnIndex(
-                            android.provider.OpenableColumns.DISPLAY_NAME
+                    int nameIndex = cursor.getColumnIndex(
+                            OpenableColumns.DISPLAY_NAME
                     );
 
-                    if (index != -1) {
-                        result = cursor.getString(index);
+                    if (nameIndex >= 0) {
+                        result = cursor.getString(nameIndex);
                     }
                 }
-
             } finally {
                 cursor.close();
             }
@@ -211,15 +301,21 @@ public class SubjectDetails extends AppCompatActivity {
         return result;
     }
 
+    // Check supported document types
     private boolean isSupportedFile(String fileName) {
+
+        if (fileName == null) {
+            return false;
+        }
 
         String name = fileName.toLowerCase(Locale.ROOT);
 
-        return name.endsWith(".pdf")
-                || name.endsWith(".pptx")
-                || name.endsWith(".docx");
+        return name.endsWith(".pdf") ||
+                name.endsWith(".pptx") ||
+                name.endsWith(".docx");
     }
 
+    // Save file information
     private void saveFile(
             Uri uri,
             String fileName,
@@ -227,23 +323,29 @@ public class SubjectDetails extends AppCompatActivity {
     ) {
 
         try {
-
             JSONArray files = new JSONArray(
-                    filePreferences.getString(getSubjectKey(), "[]")
+                    filePreferences.getString(
+                            getSubjectKey(),
+                            "[]"
+                    )
             );
 
-            JSONObject file = new JSONObject();
+            JSONObject fileObject = new JSONObject();
 
-            file.put("id", UUID.randomUUID().toString());
-            file.put("name", fileName);
-            file.put("uri", uri.toString());
-            file.put("category", category);
+            fileObject.put("id", UUID.randomUUID().toString());
+            fileObject.put("name", fileName);
+            fileObject.put("uri", uri.toString());
+            fileObject.put("category", category);
 
             String mimeType = getContentResolver().getType(uri);
 
-            file.put("mimeType", mimeType == null ? "*/*" : mimeType);
+            if (mimeType == null) {
+                mimeType = getMimeTypeFromName(fileName);
+            }
 
-            files.put(file);
+            fileObject.put("mimeType", mimeType);
+
+            files.put(fileObject);
 
             filePreferences.edit()
                     .putString(getSubjectKey(), files.toString())
@@ -258,31 +360,39 @@ public class SubjectDetails extends AppCompatActivity {
             ).show();
 
         } catch (JSONException e) {
-            e.printStackTrace();
+
+            Toast.makeText(
+                    this,
+                    "Error saving file",
+                    Toast.LENGTH_SHORT
+            ).show();
         }
     }
 
+    // Load saved files
     private void loadFiles() {
 
         lecturesContainer.removeAllViews();
         sheetsContainer.removeAllViews();
         referencesContainer.removeAllViews();
 
-        try {
+        String savedFiles = filePreferences.getString(
+                getSubjectKey(),
+                "[]"
+        );
 
-            JSONArray files = new JSONArray(
-                    filePreferences.getString(getSubjectKey(), "[]")
-            );
+        try {
+            JSONArray files = new JSONArray(savedFiles);
 
             for (int i = 0; i < files.length(); i++) {
 
                 JSONObject file = files.getJSONObject(i);
 
-                String name = file.getString("name");
-                String uri = file.getString("uri");
-                String category = file.getString("category");
-                String mimeType = file.optString("mimeType", "*/*");
-                String id = file.optString("id", "");
+                String id = file.optString("id");
+                String name = file.optString("name");
+                String uri = file.optString("uri");
+                String category = file.optString("category");
+                String mimeType = file.optString("mimeType");
 
                 if (category.equals("Lectures")) {
 
@@ -294,7 +404,7 @@ public class SubjectDetails extends AppCompatActivity {
                             id
                     );
 
-                } else if (category.equals("Sheets & Assignments")) {
+                } else if (category.equals("Sheets")) {
 
                     addFileCard(
                             sheetsContainer,
@@ -316,40 +426,55 @@ public class SubjectDetails extends AppCompatActivity {
                 }
             }
 
-            showEmptyMessages();
-
         } catch (JSONException e) {
             e.printStackTrace();
         }
+
+        showEmptyMessages();
     }
 
+    // Show empty category messages
     private void showEmptyMessages() {
 
         if (lecturesContainer.getChildCount() == 0) {
-            addEmptyMessage(lecturesContainer);
+            addEmptyMessage(
+                    lecturesContainer,
+                    "No lectures added yet"
+            );
         }
 
         if (sheetsContainer.getChildCount() == 0) {
-            addEmptyMessage(sheetsContainer);
+            addEmptyMessage(
+                    sheetsContainer,
+                    "No sheets added yet"
+            );
         }
 
         if (referencesContainer.getChildCount() == 0) {
-            addEmptyMessage(referencesContainer);
+            addEmptyMessage(
+                    referencesContainer,
+                    "No references added yet"
+            );
         }
     }
 
-    private void addEmptyMessage(LinearLayout container) {
+    private void addEmptyMessage(
+            LinearLayout container,
+            String message
+    ) {
 
-        TextView empty = new TextView(this);
+        TextView textView = new TextView(this);
 
-        empty.setText("No files added yet");
-        empty.setTextSize(13);
-        empty.setTextColor(Color.GRAY);
-        empty.setPadding(dp(8), dp(8), dp(8), dp(8));
+        textView.setText(message);
+        textView.setTextColor(Color.GRAY);
+        textView.setTextSize(13);
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(10, 15, 10, 10);
 
-        container.addView(empty);
+        container.addView(textView);
     }
 
+    // Create file card
     private void addFileCard(
             LinearLayout container,
             String fileName,
@@ -360,12 +485,15 @@ public class SubjectDetails extends AppCompatActivity {
 
         LinearLayout card = new LinearLayout(this);
 
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(12), dp(12), dp(12), dp(12));
 
-        card.setBackground(createBackground(Color.WHITE, 14));
-        card.setElevation(dp(2));
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(Color.WHITE);
+        background.setCornerRadius(dp(12));
+        background.setStroke(dp(1), Color.LTGRAY);
+
+        card.setBackground(background);
 
         LinearLayout.LayoutParams cardParams =
                 new LinearLayout.LayoutParams(
@@ -373,127 +501,148 @@ public class SubjectDetails extends AppCompatActivity {
                         LinearLayout.LayoutParams.WRAP_CONTENT
                 );
 
-        cardParams.setMargins(0, 0, 0, dp(10));
-
+        cardParams.setMargins(0, dp(10), 0, 0);
         card.setLayoutParams(cardParams);
 
-        TextView icon = new TextView(this);
+        TextView nameText = new TextView(this);
 
-        icon.setText(getFileIcon(fileName));
-        icon.setTextSize(25);
-        icon.setGravity(Gravity.CENTER);
+        nameText.setText(getFileIcon(fileName) + "  " + fileName);
+        nameText.setTextColor(Color.rgb(40, 40, 40));
+        nameText.setTextSize(15);
+        nameText.setTypeface(null, Typeface.BOLD);
 
-        LinearLayout.LayoutParams iconParams =
-                new LinearLayout.LayoutParams(dp(42), dp(42));
+        card.addView(nameText);
 
-        iconParams.setMargins(0, 0, dp(10), 0);
+        TextView typeText = new TextView(this);
 
-        icon.setLayoutParams(iconParams);
+        typeText.setText(
+                getFileExtension(fileName).toUpperCase(Locale.ROOT)
+        );
+        typeText.setTextColor(Color.GRAY);
+        typeText.setTextSize(12);
+        typeText.setPadding(0, dp(5), 0, dp(8));
 
-        card.addView(icon);
+        card.addView(typeText);
 
-        LinearLayout details = new LinearLayout(this);
-
-        details.setOrientation(LinearLayout.VERTICAL);
-
-        LinearLayout.LayoutParams detailsParams =
-                new LinearLayout.LayoutParams(
-                        0,
-                        LinearLayout.LayoutParams.WRAP_CONTENT,
-                        1
-                );
-
-        details.setLayoutParams(detailsParams);
-
-        TextView name = new TextView(this);
-
-        name.setText(fileName);
-        name.setTextColor(Color.rgb(23, 54, 93));
-        name.setTextSize(14);
-        name.setTypeface(null, Typeface.BOLD);
-
-        details.addView(name);
-
-        TextView type = new TextView(this);
-
-        type.setText(getFileExtension(fileName) + " File");
-        type.setTextColor(Color.GRAY);
-        type.setTextSize(12);
-
-        details.addView(type);
-
-        card.addView(details);
+        LinearLayout buttonsLayout = new LinearLayout(this);
+        buttonsLayout.setOrientation(LinearLayout.HORIZONTAL);
 
         Button openButton = new Button(this);
-
         openButton.setText("Open");
-        openButton.setTextSize(11);
         openButton.setAllCaps(false);
         openButton.setTextColor(Color.WHITE);
         openButton.setBackgroundTintList(
-                android.content.res.ColorStateList.valueOf(
-                        Color.rgb(23, 54, 93)
-                )
+                ColorStateList.valueOf(Color.rgb(23, 54, 93))
         );
 
-        card.addView(openButton);
+        LinearLayout.LayoutParams openParams =
+                new LinearLayout.LayoutParams(0, dp(42), 1);
 
-        openButton.setOnClickListener(v -> openFile(uri, mimeType));
+        buttonsLayout.addView(openButton, openParams);
 
         TextView deleteButton = new TextView(this);
 
-        deleteButton.setText("🗑️");
-        deleteButton.setTextSize(19);
+        deleteButton.setText("Delete");
+        deleteButton.setTextColor(Color.RED);
+        deleteButton.setTextSize(14);
         deleteButton.setGravity(Gravity.CENTER);
-        deleteButton.setPadding(dp(10), 0, dp(4), 0);
+        deleteButton.setPadding(dp(15), 0, dp(15), 0);
 
-        card.addView(deleteButton);
+        buttonsLayout.addView(
+                deleteButton,
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        dp(42)
+                )
+        );
+
+        card.addView(buttonsLayout);
+
+        openButton.setOnClickListener(v ->
+                openFile(uri, mimeType)
+        );
 
         deleteButton.setOnClickListener(v ->
-                confirmDelete(id, uri)
+                confirmDelete(id)
         );
 
         container.addView(card);
     }
 
+    // Get file icon
     private String getFileIcon(String fileName) {
 
-        String extension = getFileExtension(fileName);
+        String extension = getFileExtension(fileName)
+                .toLowerCase(Locale.ROOT);
 
-        if (extension.equals("PDF")) {
-            return "📕";
+        if (extension.equals("pdf")) return "📕";
+        if (extension.equals("pptx")) return "📊";
+        if (extension.equals("docx")) return "📘";
+
+        if (extension.equals("jpg") ||
+                extension.equals("jpeg") ||
+                extension.equals("png")) {
+            return "🖼️";
         }
 
-        if (extension.equals("PPTX")) {
-            return "📊";
-        }
-
-        if (extension.equals("DOCX")) {
-            return "📘";
-        }
+        if (extension.equals("mp4")) return "🎥";
 
         return "📄";
     }
 
+    // Get file extension
     private String getFileExtension(String fileName) {
 
-        int dot = fileName.lastIndexOf(".");
-
-        if (dot == -1) {
-            return "FILE";
+        if (fileName == null || !fileName.contains(".")) {
+            return "";
         }
 
-        return fileName.substring(dot + 1).toUpperCase(Locale.ROOT);
+        return fileName.substring(
+                fileName.lastIndexOf(".") + 1
+        );
     }
 
+    // Get MIME type
+    private String getMimeTypeFromName(String fileName) {
+
+        String extension = getFileExtension(fileName)
+                .toLowerCase(Locale.ROOT);
+
+        if (extension.equals("pdf")) {
+            return "application/pdf";
+        }
+
+        if (extension.equals("pptx")) {
+            return "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+        }
+
+        if (extension.equals("docx")) {
+            return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        }
+
+        if (extension.equals("jpg") ||
+                extension.equals("jpeg")) {
+            return "image/jpeg";
+        }
+
+        if (extension.equals("png")) {
+            return "image/png";
+        }
+
+        if (extension.equals("mp4")) {
+            return "video/mp4";
+        }
+
+        return "*/*";
+    }
+
+    // Open file
     private void openFile(String uriString, String mimeType) {
 
         try {
-
             Uri uri = Uri.parse(uriString);
 
             Intent intent = new Intent(Intent.ACTION_VIEW);
-
             intent.setDataAndType(uri, mimeType);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
@@ -504,28 +653,33 @@ public class SubjectDetails extends AppCompatActivity {
             Toast.makeText(
                     this,
                     "No application found to open this file",
-                    Toast.LENGTH_LONG
+                    Toast.LENGTH_SHORT
             ).show();
         }
     }
 
-    private void confirmDelete(String id, String uriString) {
+    // Confirm deletion
+    private void confirmDelete(String id) {
 
         new AlertDialog.Builder(this)
                 .setTitle("Delete File")
                 .setMessage("Are you sure you want to delete this file?")
                 .setPositiveButton("Delete", (dialog, which) ->
-                        deleteFile(id, uriString))
+                        deleteFile(id)
+                )
                 .setNegativeButton("Cancel", null)
                 .show();
     }
 
-    private void deleteFile(String id, String uriString) {
+    // Delete file record
+    public boolean deleteFile(String id) {
 
         try {
-
             JSONArray oldFiles = new JSONArray(
-                    filePreferences.getString(getSubjectKey(), "[]")
+                    filePreferences.getString(
+                            getSubjectKey(),
+                            "[]"
+                    )
             );
 
             JSONArray newFiles = new JSONArray();
@@ -534,25 +688,25 @@ public class SubjectDetails extends AppCompatActivity {
 
                 JSONObject file = oldFiles.getJSONObject(i);
 
-                if (!file.optString("id", "").equals(id)) {
+                if (!file.optString("id").equals(id)) {
                     newFiles.put(file);
+                } else {
+
+                    try {
+                        Uri uri = Uri.parse(file.optString("uri"));
+
+                        getContentResolver().releasePersistableUriPermission(
+                                uri,
+                                Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        );
+                    } catch (Exception ignored) {
+                    }
                 }
             }
 
             filePreferences.edit()
                     .putString(getSubjectKey(), newFiles.toString())
                     .apply();
-
-            try {
-
-                getContentResolver().releasePersistableUriPermission(
-                        Uri.parse(uriString),
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION
-                );
-
-            } catch (SecurityException e) {
-                e.printStackTrace();
-            }
 
             loadFiles();
 
@@ -565,21 +719,144 @@ public class SubjectDetails extends AppCompatActivity {
         } catch (JSONException e) {
             e.printStackTrace();
         }
+        return false;
     }
 
-    private GradientDrawable createBackground(int color, int radius) {
+    // Take photo
+    private void takePhoto() {
 
-        GradientDrawable drawable = new GradientDrawable();
+        try {
+            File picturesDirectory = new File(
+                    getExternalFilesDir(Environment.DIRECTORY_PICTURES),
+                    "SubjectPhotos"
+            );
 
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radius));
+            if (!picturesDirectory.exists() &&
+                    !picturesDirectory.mkdirs()) {
 
-        return drawable;
+                Toast.makeText(
+                        this,
+                        "Could not create photo folder",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                return;
+            }
+
+            File photoFile = new File(
+                    picturesDirectory,
+                    "IMG_" + getTimestamp() + ".jpg"
+            );
+
+            if (!photoFile.createNewFile()) {
+                Toast.makeText(
+                        this,
+                        "Could not create photo file",
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
+
+            photoUri = FileProvider.getUriForFile(
+                    this,
+                    getPackageName() + ".provider",
+                    photoFile
+            );
+
+            cameraLauncher.launch(photoUri);
+
+        } catch (Exception e) {
+
+            Toast.makeText(
+                    this,
+                    "Could not open camera",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
     }
 
+    // Record video
+    private void takeVideo() {
+
+        try {
+            File videoDirectory = new File(
+                    getExternalFilesDir(Environment.DIRECTORY_MOVIES),
+                    "SubjectVideos"
+            );
+
+            if (!videoDirectory.exists() &&
+                    !videoDirectory.mkdirs()) {
+
+                Toast.makeText(
+                        this,
+                        "Could not create video folder",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                return;
+            }
+
+            File videoFile = new File(
+                    videoDirectory,
+                    "VID_" + getTimestamp() + ".mp4"
+            );
+
+            if (!videoFile.createNewFile()) {
+                Toast.makeText(
+                        this,
+                        "Could not create video file",
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
+
+            photoUri = FileProvider.getUriForFile(
+                    this,
+                    getPackageName() + ".provider",
+                    videoFile
+            );
+
+            Intent intent = new Intent(
+                    android.provider.MediaStore.ACTION_VIDEO_CAPTURE
+            );
+
+            intent.putExtra(
+                    android.provider.MediaStore.EXTRA_OUTPUT,
+                    photoUri
+            );
+
+            intent.addFlags(
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION |
+                            Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            );
+
+            intent.setClipData(
+                    ClipData.newUri(
+                            getContentResolver(),
+                            "Video",
+                            photoUri
+                    )
+            );
+
+            videoLauncher.launch(intent);
+
+        } catch (Exception e) {
+
+            Toast.makeText(
+                    this,
+                    "Could not open video camera",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+    }
+
+    // Convert dp to pixels
     private int dp(int value) {
 
-        return (int) (value * getResources()
-                .getDisplayMetrics().density);
+        return (int) (
+                value * getResources()
+                        .getDisplayMetrics()
+                        .density
+        );
     }
 }

@@ -1,3 +1,4 @@
+
 package com.example.studentplanner;
 
 import android.content.Intent;
@@ -23,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
     TextView btnOpenDrawer;
     TextView navHome, navSubjects, navTasks;
     TextView navExams, navSmartStudyPlanner, navAbout, navTimer;
-
+    TextView navNearbyPlaces;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         navSmartStudyPlanner = findViewById(R.id.navSmartStudyPlanner);
         navAbout = findViewById(R.id.navAbout);
         navTimer = findViewById(R.id.navTimer);
-
+        navNearbyPlaces = findViewById(R.id.navNearbyPlaces);
 
         btnOpenDrawer.setOnClickListener(v -> {
             drawerLayout.openDrawer(findViewById(R.id.navigationDrawer));
@@ -81,9 +82,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         navExams.setOnClickListener(v -> {
-            drawerLayout.closeDrawer(
-                    findViewById(R.id.navigationDrawer)
-            );
+            drawerLayout.closeDrawer(findViewById(R.id.navigationDrawer));
 
             Intent intent = new Intent(MainActivity.this, Exams.class);
             startActivity(intent);
@@ -99,6 +98,12 @@ public class MainActivity extends AppCompatActivity {
             openSmartStudyPlanner(true);
         });
 
+        navNearbyPlaces.setOnClickListener(v -> {
+            drawerLayout.closeDrawers();
+
+            Intent intent = new Intent(MainActivity.this, NearbyPlacesActivity.class);
+            startActivity(intent);
+        });
 
         navAbout.setOnClickListener(v -> {
             drawerLayout.closeDrawers();
@@ -121,7 +126,6 @@ public class MainActivity extends AppCompatActivity {
         intent.putExtra("open_timer", openTimer);
         startActivity(intent);
     }
-
 
     private void updateTaskCount() {
         SharedPreferences prefs = getSharedPreferences("MyTasks", MODE_PRIVATE);

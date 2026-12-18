@@ -42,6 +42,7 @@ dependencies {
 
     // Navigation Drawer
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
+    implementation(libs.play.services.location)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)

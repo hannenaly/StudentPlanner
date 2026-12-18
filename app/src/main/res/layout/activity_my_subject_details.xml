@@ -11,43 +11,30 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header -->
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="📚 Subject Details"
             android:textColor="#17365D"
-            android:textSize="27sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Manage your subject and study materials"
+            android:layout_marginTop="5dp"
+            android:text="View your subject information and study materials"
             android:textColor="#777777"
-            android:textSize="14sp"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="20dp" />
+            android:textSize="14sp" />
 
         <!-- Subject Information -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp"
+            android:layout_marginTop="20dp"
             android:background="@drawable/subjectcard"
-            android:elevation="4dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="📚 SUBJECT"
-                android:textColor="#17365D"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <TextView
                 android:id="@+id/tvSubjectName"
@@ -55,202 +42,193 @@
                 android:layout_height="wrap_content"
                 android:text="Subject Name"
                 android:textColor="#17365D"
-                android:textSize="25sp"
-                android:textStyle="bold"
-                android:paddingBottom="18dp" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#D9E0EA" />
+                android:textSize="21sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvDoctorName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Doctor Name"
+                android:layout_marginTop="12dp"
+                android:text="Doctor: "
                 android:textColor="#444444"
-                android:textSize="16sp"
-                android:paddingTop="18dp"
-                android:paddingBottom="14dp" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/tvCreditHours"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Credit Hours"
+                android:layout_marginTop="7dp"
+                android:text="Credit Hours: "
                 android:textColor="#444444"
-                android:textSize="16sp"
-                android:padding="10dp"
-                android:background="#EAF0FC" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/tvSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Section"
+                android:layout_marginTop="7dp"
+                android:text="Section: "
                 android:textColor="#444444"
-                android:textSize="16sp"
-                android:padding="10dp"
-                android:layout_marginTop="12dp"
-                android:background="#E8F8F5" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/tvRoom"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Room"
+                android:layout_marginTop="7dp"
+                android:text="Room: "
                 android:textColor="#444444"
-                android:textSize="16sp"
-                android:padding="10dp"
-                android:layout_marginTop="12dp"
-                android:background="#FFF6DF" />
+                android:textSize="16sp" />
 
         </LinearLayout>
 
-        <!-- Study Materials Header -->
-
+        <!-- Study Materials -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📂 Study Materials"
+            android:layout_marginTop="25dp"
+            android:text="📁 Study Materials"
             android:textColor="#17365D"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="6dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Keep all your course files organized in one place."
-            android:textColor="#777777"
-            android:textSize="13sp"
-            android:layout_marginBottom="18dp" />
+            android:textSize="21sp"
+            android:textStyle="bold" />
 
         <!-- Lectures -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="15dp"
+            android:layout_marginTop="15dp"
             android:background="#EAF0FC"
-            android:layout_marginBottom="16dp">
+            android:orientation="vertical"
+            android:padding="15dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🎓 Lectures"
+                android:text="📘 Lectures"
                 android:textColor="#17365D"
-                android:textSize="19sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnAddLectures"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="＋ Add Lecture File"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
+                android:layout_marginTop="10dp"
                 android:backgroundTint="#17365D"
-                android:layout_marginTop="10dp" />
+                android:text="+ Add Lecture"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
 
             <LinearLayout
                 android:id="@+id/lecturesContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="12dp" />
+                android:orientation="vertical" />
 
         </LinearLayout>
 
         <!-- Sheets and Assignments -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="15dp"
+            android:layout_marginTop="15dp"
             android:background="#E8F8F5"
-            android:layout_marginBottom="16dp">
+            android:orientation="vertical"
+            android:padding="15dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📝 Sheets &amp; Assignments"
-                android:textColor="#17365D"
-                android:textSize="19sp"
+                android:text="📝 Sheets_Assignments"
+                android:textColor="#168C83"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnAddSheets"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="＋ Add Sheet / Assignment"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#168C83"
+                android:text="+ Add Sheet / Assignment"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="#17365D"
-                android:layout_marginTop="10dp" />
+                android:textColor="#FFFFFF" />
 
             <LinearLayout
                 android:id="@+id/sheetsContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="12dp" />
+                android:orientation="vertical" />
 
         </LinearLayout>
 
         <!-- References -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="15dp"
+            android:layout_marginTop="15dp"
             android:background="#FFF6DF"
-            android:layout_marginBottom="20dp">
+            android:orientation="vertical"
+            android:padding="15dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📖 References"
-                android:textColor="#17365D"
-                android:textSize="19sp"
+                android:text="📚 References"
+                android:textColor="#A66B00"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnAddReferences"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="＋ Add Reference File"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#C58A19"
+                android:text="+ Add Reference"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnTakePhoto"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#168C83"
+                android:text="📷 Take Photo"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnTakeVideo"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
                 android:backgroundTint="#17365D"
-                android:layout_marginTop="10dp" />
+                android:text="🎥 Record Video"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
 
             <LinearLayout
                 android:id="@+id/referencesContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="12dp" />
+                android:orientation="vertical" />
 
         </LinearLayout>
 
         <!-- Back Button -->
-
         <Button
             android:id="@+id/btnBack"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="20dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="15dp"
             android:backgroundTint="#17365D"
-            android:text="← Back to Subjects"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="false" />
+            android:text="Back"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
 
