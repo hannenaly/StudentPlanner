@@ -2,7 +2,6 @@
 package com.example.studentplanner;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -10,9 +9,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.drawerlayout.widget.DrawerLayout;
-
-import org.json.JSONArray;
-import org.json.JSONException;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -25,11 +21,17 @@ public class MainActivity extends AppCompatActivity {
     TextView navHome, navSubjects, navTasks;
     TextView navExams, navSmartStudyPlanner, navAbout, navTimer;
     TextView navNearbyPlaces;
+    TextView navGPA;
+    TextView navStatistics;
+
+    DatabaseHelper databaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        databaseHelper = new DatabaseHelper(this);
 
         MyTasks = findViewById(R.id.MyTasks);
         MySubjects = findViewById(R.id.MySubjects);
@@ -51,6 +53,18 @@ public class MainActivity extends AppCompatActivity {
         navAbout = findViewById(R.id.navAbout);
         navTimer = findViewById(R.id.navTimer);
         navNearbyPlaces = findViewById(R.id.navNearbyPlaces);
+        navGPA = findViewById(R.id.navGPA);
+        navStatistics = findViewById(R.id.navStatistics);
+
+        navGPA.setOnClickListener(v -> {
+            drawerLayout.closeDrawers();
+            startActivity(new Intent(MainActivity.this, GPAActivity.class));
+        });
+
+        navStatistics.setOnClickListener(v -> {
+            drawerLayout.closeDrawers();
+            startActivity(new Intent(MainActivity.this, StatisticsActivity.class));
+        });
 
         btnOpenDrawer.setOnClickListener(v -> {
             drawerLayout.openDrawer(findViewById(R.id.navigationDrawer));
@@ -128,32 +142,19 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateTaskCount() {
-        SharedPreferences prefs = getSharedPreferences("MyTasks", MODE_PRIVATE);
-        String tasks = prefs.getString("tasks", "[]");
-
-        try {
-            JSONArray tasksArray = new JSONArray(tasks);
-            tvTasksCount.setText(String.valueOf(tasksArray.length()));
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
+        int count = databaseHelper.getTasksCount();
+        tvTasksCount.setText(String.valueOf(count));
     }
 
     private void updateSubjectCount() {
-        SharedPreferences prefs = getSharedPreferences("MySubjects", MODE_PRIVATE);
-        String subjects = prefs.getString("subjects", "[]");
-
-        try {
-            JSONArray subjectsArray = new JSONArray(subjects);
-            tvSubjectsCount.setText(String.valueOf(subjectsArray.length()));
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
+        int count = databaseHelper.getSubjectsCount();
+        tvSubjectsCount.setText(String.valueOf(count));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+
         updateTaskCount();
         updateSubjectCount();
     }

@@ -4,7 +4,7 @@ package com.example.studentplanner;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
-import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -19,10 +19,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -42,8 +38,7 @@ public class Exams extends AppCompatActivity {
 
     LinearLayout examsContainer;
 
-    SharedPreferences subjectsPreferences;
-    SharedPreferences examsPreferences;
+    DatabaseHelper databaseHelper;
 
     ArrayList<String> subjectNames = new ArrayList<>();
 
@@ -70,11 +65,7 @@ public class Exams extends AppCompatActivity {
 
         examsContainer = findViewById(R.id.examsContainer);
 
-        subjectsPreferences = getSharedPreferences(
-                "MySubjects", MODE_PRIVATE);
-
-        examsPreferences = getSharedPreferences(
-                "MyExams", MODE_PRIVATE);
+        databaseHelper = new DatabaseHelper(this);
 
         loadSubjectNames();
 
@@ -93,23 +84,21 @@ public class Exams extends AppCompatActivity {
 
         subjectNames.clear();
 
-        try {
-            JSONArray subjects = new JSONArray(
-                    subjectsPreferences.getString("subjects", "[]"));
+        Cursor cursor = databaseHelper.getAllSubjects();
 
-            for (int i = 0; i < subjects.length(); i++) {
+        if (cursor != null) {
 
-                JSONObject subject = subjects.getJSONObject(i);
+            while (cursor.moveToNext()) {
 
-                String name = subject.getString("subjectName");
+                String name = cursor.getString(
+                        cursor.getColumnIndexOrThrow("subjectName"));
 
                 if (!subjectNames.contains(name)) {
                     subjectNames.add(name);
                 }
             }
 
-        } catch (JSONException e) {
-            e.printStackTrace();
+            cursor.close();
         }
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -124,6 +113,7 @@ public class Exams extends AppCompatActivity {
         spExamSubject.setAdapter(adapter);
 
         if (subjectNames.isEmpty()) {
+
             Toast.makeText(this,
                     "Please add subjects first in My Subjects",
                     Toast.LENGTH_LONG).show();
@@ -205,9 +195,11 @@ public class Exams extends AppCompatActivity {
     private void addExam() {
 
         if (subjectNames.isEmpty() || spExamSubject.getSelectedItem() == null) {
+
             Toast.makeText(this,
                     "Please add a subject first",
                     Toast.LENGTH_SHORT).show();
+
             return;
         }
 
@@ -221,33 +213,27 @@ public class Exams extends AppCompatActivity {
             Toast.makeText(this,
                     "Please fill in all exam details",
                     Toast.LENGTH_SHORT).show();
+
             return;
         }
 
         if (!isUpcoming(selectedDate, selectedTime)) {
+
             Toast.makeText(this,
                     "Please select a future exam date and time",
                     Toast.LENGTH_SHORT).show();
+
             return;
         }
 
-        try {
+        long result = databaseHelper.addExam(
+                subject,
+                selectedDate,
+                selectedTime,
+                room
+        );
 
-            JSONArray exams = new JSONArray(
-                    examsPreferences.getString("exams", "[]"));
-
-            JSONObject exam = new JSONObject();
-
-            exam.put("subject", subject);
-            exam.put("date", selectedDate);
-            exam.put("time", selectedTime);
-            exam.put("room", room);
-
-            exams.put(exam);
-
-            examsPreferences.edit()
-                    .putString("exams", exams.toString())
-                    .apply();
+        if (result != -1) {
 
             etExamRoom.setText("");
 
@@ -263,8 +249,7 @@ public class Exams extends AppCompatActivity {
                     "Exam Added Successfully",
                     Toast.LENGTH_SHORT).show();
 
-        } catch (JSONException e) {
-            e.printStackTrace();
+        } else {
 
             Toast.makeText(this,
                     "Error adding exam",
@@ -276,27 +261,30 @@ public class Exams extends AppCompatActivity {
 
         examsContainer.removeAllViews();
 
-        try {
+        int upcomingCount = 0;
 
-            JSONArray oldExams = new JSONArray(
-                    examsPreferences.getString("exams", "[]"));
+        Cursor cursor = databaseHelper.getAllExams();
 
-            JSONArray activeExams = new JSONArray();
+        if (cursor != null) {
 
-            int upcomingCount = 0;
+            while (cursor.moveToNext()) {
 
-            for (int i = 0; i < oldExams.length(); i++) {
+                int examId = cursor.getInt(
+                        cursor.getColumnIndexOrThrow("id"));
 
-                JSONObject exam = oldExams.getJSONObject(i);
+                String subject = cursor.getString(
+                        cursor.getColumnIndexOrThrow("subject"));
 
-                String subject = exam.optString("subject", "Unknown Subject");
-                String date = exam.optString("date", "");
-                String time = exam.optString("time", "");
-                String room = exam.optString("room", "Not specified");
+                String date = cursor.getString(
+                        cursor.getColumnIndexOrThrow("date"));
+
+                String time = cursor.getString(
+                        cursor.getColumnIndexOrThrow("time"));
+
+                String room = cursor.getString(
+                        cursor.getColumnIndexOrThrow("room"));
 
                 if (isUpcoming(date, time)) {
-
-                    activeExams.put(exam);
 
                     upcomingCount++;
 
@@ -305,27 +293,22 @@ public class Exams extends AppCompatActivity {
                             date,
                             time,
                             room,
-                            activeExams.length() - 1
+                            examId
                     );
                 }
             }
 
-            examsPreferences.edit()
-                    .putString("exams", activeExams.toString())
-                    .apply();
-
-            tvUpcomingExamsCount.setText(
-                    String.valueOf(upcomingCount));
-
-            tvNoExams.setVisibility(
-                    activeExams.length() == 0
-                            ? TextView.VISIBLE
-                            : TextView.GONE
-            );
-
-        } catch (JSONException e) {
-            e.printStackTrace();
+            cursor.close();
         }
+
+        tvUpcomingExamsCount.setText(
+                String.valueOf(upcomingCount));
+
+        tvNoExams.setVisibility(
+                upcomingCount == 0
+                        ? TextView.VISIBLE
+                        : TextView.GONE
+        );
     }
 
     private boolean isUpcoming(String date, String time) {
@@ -345,6 +328,7 @@ public class Exams extends AppCompatActivity {
                     && examDate.getTime() > System.currentTimeMillis();
 
         } catch (Exception e) {
+
             return false;
         }
     }
@@ -354,7 +338,7 @@ public class Exams extends AppCompatActivity {
             String date,
             String time,
             String room,
-            int position) {
+            int examId) {
 
         LinearLayout card = new LinearLayout(this);
 
@@ -434,7 +418,7 @@ public class Exams extends AppCompatActivity {
                     .setTitle("Delete Exam")
                     .setMessage("Are you sure you want to delete this exam?")
                     .setPositiveButton("Delete", (dialog, which) -> {
-                        deleteExam(position);
+                        deleteExam(examId);
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
@@ -445,25 +429,11 @@ public class Exams extends AppCompatActivity {
         examsContainer.addView(card);
     }
 
-    private void deleteExam(int position) {
+    private void deleteExam(int examId) {
 
-        try {
+        int result = databaseHelper.deleteExam(examId);
 
-            JSONArray oldExams = new JSONArray(
-                    examsPreferences.getString("exams", "[]"));
-
-            JSONArray newExams = new JSONArray();
-
-            for (int i = 0; i < oldExams.length(); i++) {
-
-                if (i != position) {
-                    newExams.put(oldExams.getJSONObject(i));
-                }
-            }
-
-            examsPreferences.edit()
-                    .putString("exams", newExams.toString())
-                    .apply();
+        if (result > 0) {
 
             loadExams();
 
@@ -471,8 +441,11 @@ public class Exams extends AppCompatActivity {
                     "Exam Deleted",
                     Toast.LENGTH_SHORT).show();
 
-        } catch (JSONException e) {
-            e.printStackTrace();
+        } else {
+
+            Toast.makeText(this,
+                    "Error deleting exam",
+                    Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -491,6 +464,7 @@ public class Exams extends AppCompatActivity {
             return output.format(date);
 
         } catch (Exception e) {
+
             return time;
         }
     }
@@ -510,5 +484,13 @@ public class Exams extends AppCompatActivity {
 
         return (int) (value * getResources()
                 .getDisplayMetrics().density);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        loadSubjectNames();
+        loadExams();
     }
 }

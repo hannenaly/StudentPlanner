@@ -665,14 +665,14 @@ public class SubjectDetails extends AppCompatActivity {
                 .setTitle("Delete File")
                 .setMessage("Are you sure you want to delete this file?")
                 .setPositiveButton("Delete", (dialog, which) ->
-                        deleteFile(id)
+                        deleteSubjectFile(id)
                 )
                 .setNegativeButton("Cancel", null)
                 .show();
     }
 
     // Delete file record
-    public boolean deleteFile(String id) {
+    public void deleteSubjectFile(String id) {
 
         try {
             JSONArray oldFiles = new JSONArray(
@@ -719,7 +719,6 @@ public class SubjectDetails extends AppCompatActivity {
         } catch (JSONException e) {
             e.printStackTrace();
         }
-        return false;
     }
 
     // Take photo

@@ -2,9 +2,9 @@
 package com.example.studentplanner;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
@@ -15,18 +15,15 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 public class MySubjects extends AppCompatActivity {
 
     EditText etSubjectName, etDoctorName;
     EditText etCreditHours, etSection, etRoom;
 
     Button btnAddSubject, btnBackHome;
-    SharedPreferences Preferences;
     LinearLayout subjectsContainer;
+
+    DatabaseHelper databaseHelper;
 
     int[] cardColors = {
             0xFFEAF0FC,
@@ -51,7 +48,7 @@ public class MySubjects extends AppCompatActivity {
 
         subjectsContainer = findViewById(R.id.subjectsContainer);
 
-        Preferences = getSharedPreferences("MySubjects", MODE_PRIVATE);
+        databaseHelper = new DatabaseHelper(this);
 
         loadSubjects();
 
@@ -66,6 +63,15 @@ public class MySubjects extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (databaseHelper != null) {
+            loadSubjects();
+        }
     }
 
     private void addSubject() {
@@ -85,32 +91,15 @@ public class MySubjects extends AppCompatActivity {
             return;
         }
 
-        try {
-            JSONArray subjects = new JSONArray(
-                    Preferences.getString("subjects", "[]")
-            );
+        databaseHelper.addSubject(
+                subjectName,
+                doctorName,
+                creditHours,
+                section,
+                room
+        );
 
-            JSONObject subject = new JSONObject();
-
-            subject.put("subjectName", subjectName);
-            subject.put("doctorName", doctorName);
-            subject.put("creditHours", creditHours);
-            subject.put("section", section);
-            subject.put("room", room);
-
-            subjects.put(subject);
-
-            Preferences.edit()
-                    .putString("subjects", subjects.toString())
-                    .apply();
-
-            addSubjectCard(subjectName, doctorName,
-                    creditHours, section, room);
-
-        } catch (JSONException e) {
-            e.printStackTrace();
-            return;
-        }
+        loadSubjects();
 
         etSubjectName.setText("");
         etDoctorName.setText("");
@@ -120,6 +109,44 @@ public class MySubjects extends AppCompatActivity {
 
         Toast.makeText(this, "Subject Added Successfully",
                 Toast.LENGTH_SHORT).show();
+    }
+
+    private void loadSubjects() {
+
+        subjectsContainer.removeAllViews();
+
+        Cursor cursor = databaseHelper.getAllSubjects();
+
+        if (cursor != null) {
+
+            while (cursor.moveToNext()) {
+
+                String subjectName = cursor.getString(
+                        cursor.getColumnIndexOrThrow("subjectName"));
+
+                String doctorName = cursor.getString(
+                        cursor.getColumnIndexOrThrow("doctorName"));
+
+                String creditHours = cursor.getString(
+                        cursor.getColumnIndexOrThrow("creditHours"));
+
+                String section = cursor.getString(
+                        cursor.getColumnIndexOrThrow("section"));
+
+                String room = cursor.getString(
+                        cursor.getColumnIndexOrThrow("room"));
+
+                addSubjectCard(
+                        subjectName,
+                        doctorName,
+                        creditHours,
+                        section,
+                        room
+                );
+            }
+
+            cursor.close();
+        }
     }
 
     private void addSubjectCard(String subjectName,
@@ -149,27 +176,19 @@ public class MySubjects extends AppCompatActivity {
         cardParams.setMargins(0, 0, 0, dp(14));
         card.setLayoutParams(cardParams);
 
-
         TextView icon = new TextView(this);
         icon.setText("📚");
         icon.setTextSize(25);
         icon.setGravity(Gravity.CENTER);
-
-        icon.setBackground(createBackground(
-                Color.WHITE, 14
-        ));
+        icon.setBackground(createBackground(Color.WHITE, 14));
 
         LinearLayout.LayoutParams iconParams =
-                new LinearLayout.LayoutParams(
-                        dp(55), dp(55)
-                );
+                new LinearLayout.LayoutParams(dp(55), dp(55));
 
         iconParams.setMargins(0, 0, dp(14), 0);
         icon.setLayoutParams(iconParams);
 
         card.addView(icon);
-
-
 
         LinearLayout details = new LinearLayout(this);
         details.setOrientation(LinearLayout.VERTICAL);
@@ -241,8 +260,6 @@ public class MySubjects extends AppCompatActivity {
 
         card.addView(details);
 
-
-
         card.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -260,34 +277,6 @@ public class MySubjects extends AppCompatActivity {
         });
 
         subjectsContainer.addView(card);
-    }
-
-    private void loadSubjects() {
-
-        subjectsContainer.removeAllViews();
-
-        try {
-            String saved = Preferences.getString("subjects", "[]");
-
-            JSONArray subjects = new JSONArray(saved);
-
-            for (int i = 0; i < subjects.length(); i++) {
-
-                JSONObject subject = subjects.getJSONObject(i);
-
-                String subjectName = subject.getString("subjectName");
-                String doctorName = subject.getString("doctorName");
-                String creditHours = subject.getString("creditHours");
-                String section = subject.getString("section");
-                String room = subject.getString("room");
-
-                addSubjectCard(subjectName, doctorName,
-                        creditHours, section, room);
-            }
-
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
     }
 
     private GradientDrawable createBackground(int color, int radius) {

@@ -4,15 +4,15 @@ package com.example.studentplanner;
 import android.app.AlarmManager;
 import android.app.DatePickerDialog;
 import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.util.Base64;
 import android.view.Gravity;
-import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -25,16 +25,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Date;
-import java.util.Locale;
 
 public class MyTasks extends AppCompatActivity {
 
@@ -48,8 +41,8 @@ public class MyTasks extends AppCompatActivity {
 
     LinearLayout tasksContainer;
 
-    SharedPreferences preferences;
-    SharedPreferences subjectPreferences;
+    DatabaseHelper databaseHelper;
+
     SharedPreferences filePreferences;
 
     String selectedDate = "";
@@ -88,20 +81,23 @@ public class MyTasks extends AppCompatActivity {
         rgPriority = findViewById(R.id.rgPriority);
         tasksContainer = findViewById(R.id.tasksContainer);
 
-        preferences = getSharedPreferences("MyTasks", MODE_PRIVATE);
-        subjectPreferences = getSharedPreferences("MySubjects", MODE_PRIVATE);
-        filePreferences = getSharedPreferences("SubjectFiles", MODE_PRIVATE);
+        databaseHelper = new DatabaseHelper(this);
+
+        filePreferences = getSharedPreferences(
+                "SubjectFiles",
+                MODE_PRIVATE
+        );
 
         setupTaskTypeSpinner();
         setupReminderSpinner();
         loadSubjects();
 
         spSubject.setOnItemSelectedListener(
-                new android.widget.AdapterView.OnItemSelectedListener() {
+                new AdapterView.OnItemSelectedListener() {
 
                     @Override
                     public void onItemSelected(
-                            android.widget.AdapterView<?> parent,
+                            AdapterView<?> parent,
                             android.view.View view,
                             int position,
                             long id
@@ -110,9 +106,7 @@ public class MyTasks extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onNothingSelected(
-                            android.widget.AdapterView<?> parent
-                    ) {
+                    public void onNothingSelected(AdapterView<?> parent) {
                     }
                 }
         );
@@ -124,10 +118,23 @@ public class MyTasks extends AppCompatActivity {
         btnSaveTask.setOnClickListener(v -> saveTask());
 
         btnBackHome.setOnClickListener(v -> {
-            Intent intent = new Intent(MyTasks.this, MainActivity.class);
+            Intent intent = new Intent(
+                    MyTasks.this,
+                    MainActivity.class
+            );
+
             startActivity(intent);
             finish();
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (databaseHelper != null) {
+            loadTasks();
+        }
     }
 
     private void setupTaskTypeSpinner() {
@@ -164,26 +171,22 @@ public class MyTasks extends AppCompatActivity {
     private void loadSubjects() {
 
         subjectNames.clear();
-
         subjectNames.add("Select Subject");
 
-        try {
+        Cursor cursor = databaseHelper.getAllSubjects();
 
-            JSONArray subjects = new JSONArray(
-                    subjectPreferences.getString("subjects", "[]")
-            );
+        if (cursor != null) {
 
-            for (int i = 0; i < subjects.length(); i++) {
+            while (cursor.moveToNext()) {
 
-                JSONObject subject = subjects.getJSONObject(i);
-
-                subjectNames.add(
-                        subject.getString("subjectName")
+                String subjectName = cursor.getString(
+                        cursor.getColumnIndexOrThrow("subjectName")
                 );
+
+                subjectNames.add(subjectName);
             }
 
-        } catch (JSONException e) {
-            e.printStackTrace();
+            cursor.close();
         }
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -228,7 +231,7 @@ public class MyTasks extends AppCompatActivity {
 
         try {
 
-            JSONArray files = new JSONArray(
+            org.json.JSONArray files = new org.json.JSONArray(
                     filePreferences.getString(
                             getSubjectKey(subjectName),
                             "[]"
@@ -237,13 +240,13 @@ public class MyTasks extends AppCompatActivity {
 
             for (int i = 0; i < files.length(); i++) {
 
-                JSONObject file = files.getJSONObject(i);
+                org.json.JSONObject file = files.getJSONObject(i);
 
                 fileNames.add(file.getString("name"));
                 fileUris.add(file.getString("uri"));
             }
 
-        } catch (JSONException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
@@ -308,19 +311,16 @@ public class MyTasks extends AppCompatActivity {
         int subjectPosition = spSubject.getSelectedItemPosition();
 
         if (name.isEmpty()) {
-
             showMessage("Please enter task name");
             return;
         }
 
         if (subjectPosition <= 0) {
-
             showMessage("Please select a subject");
             return;
         }
 
         if (selectedDate.isEmpty()) {
-
             showMessage("Please select deadline");
             return;
         }
@@ -328,7 +328,6 @@ public class MyTasks extends AppCompatActivity {
         int selectedId = rgPriority.getCheckedRadioButtonId();
 
         if (selectedId == -1) {
-
             showMessage("Please select priority");
             return;
         }
@@ -369,51 +368,41 @@ public class MyTasks extends AppCompatActivity {
             relatedFileUri = fileUris.get(filePosition);
         }
 
-        try {
+        int reminderPosition = spReminder.getSelectedItemPosition();
 
-            JSONArray tasks = new JSONArray(
-                    preferences.getString("tasks", "[]")
-            );
+        long result = databaseHelper.addTask(
+                name,
+                subject,
+                taskType,
+                "",
+                countNumber,
+                selectedDate,
+                priority,
+                "",
+                "",
+                String.valueOf(reminderPosition),
+                relatedFileName,
+                relatedFileUri
+        );
 
-            JSONObject task = new JSONObject();
-
-            task.put("name", name);
-            task.put("subject", subject);
-            task.put("taskType", taskType);
-            task.put("count", countNumber);
-            task.put("date", selectedDate);
-            task.put("priority", priority);
-            task.put("relatedFileName", relatedFileName);
-            task.put("relatedFileUri", relatedFileUri);
-            task.put(
-                    "reminderOption",
-                    spReminder.getSelectedItemPosition()
-            );
-
-            tasks.put(task);
-
-            preferences.edit()
-                    .putString("tasks", tasks.toString())
-                    .apply();
-
-            long dueDateMillis = convertDateToMillis(selectedDate);
-
-            scheduleReminder(
-                    name,
-                    dueDateMillis,
-                    spReminder.getSelectedItemPosition()
-            );
-
-            loadTasks();
-
-            clearForm();
-
-            showMessage("Task Added Successfully");
-
-        } catch (JSONException e) {
-            e.printStackTrace();
+        if (result == -1) {
             showMessage("Error saving task");
+            return;
         }
+
+        long dueDateMillis = convertDateToMillis(selectedDate);
+
+        scheduleReminder(
+                name,
+                dueDateMillis,
+                reminderPosition
+        );
+
+        loadTasks();
+
+        clearForm();
+
+        showMessage("Task Added Successfully");
     }
 
     private void clearForm() {
@@ -437,42 +426,44 @@ public class MyTasks extends AppCompatActivity {
 
         tasksContainer.removeAllViews();
 
-        try {
+        Cursor cursor = databaseHelper.getActiveTasks();
 
-            JSONArray tasks = new JSONArray(
-                    preferences.getString("tasks", "[]")
-            );
+        if (cursor != null) {
 
-            JSONArray activeTasks = new JSONArray();
+            int position = 0;
 
-            for (int i = 0; i < tasks.length(); i++) {
+            while (cursor.moveToNext()) {
 
-                JSONObject task = tasks.getJSONObject(i);
+                int taskId = cursor.getInt(
+                        cursor.getColumnIndexOrThrow("id")
+                );
 
-                String date = task.optString("date", "");
+                String name = cursor.getString(
+                        cursor.getColumnIndexOrThrow("name")
+                );
 
-                if (!isExpired(date)) {
-                    activeTasks.put(task);
-                }
-            }
+                String subject = cursor.getString(
+                        cursor.getColumnIndexOrThrow("subject")
+                );
 
-            preferences.edit()
-                    .putString("tasks", activeTasks.toString())
-                    .apply();
+                String taskType = cursor.getString(
+                        cursor.getColumnIndexOrThrow("taskType")
+                );
 
-            for (int i = 0; i < activeTasks.length(); i++) {
+                String count = cursor.getString(
+                        cursor.getColumnIndexOrThrow("count")
+                );
 
-                JSONObject task = activeTasks.getJSONObject(i);
+                String date = cursor.getString(
+                        cursor.getColumnIndexOrThrow("date")
+                );
 
-                String name = task.optString("name", "Task");
-                String subject = task.optString("subject", "Old Task");
-                String taskType = task.optString("taskType", "Task");
-                String count = task.optString("count", "1");
-                String date = task.optString("date", "");
-                String priority = task.optString("priority", "Medium");
-                String fileName = task.optString(
-                        "relatedFileName",
-                        "No file attached"
+                String priority = cursor.getString(
+                        cursor.getColumnIndexOrThrow("priority")
+                );
+
+                String fileName = cursor.getString(
+                        cursor.getColumnIndexOrThrow("relatedFileName")
                 );
 
                 addTaskCard(
@@ -483,52 +474,14 @@ public class MyTasks extends AppCompatActivity {
                         date,
                         priority,
                         fileName,
-                        i
+                        taskId,
+                        position
                 );
+
+                position++;
             }
 
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private boolean isExpired(String date) {
-
-        if (date.isEmpty()) {
-            return false;
-        }
-
-        try {
-
-            SimpleDateFormat format = new SimpleDateFormat(
-                    "d/M/yyyy",
-                    Locale.getDefault()
-            );
-
-            format.setLenient(false);
-
-            Date taskDate = format.parse(date);
-
-            if (taskDate == null) {
-                return false;
-            }
-
-            Calendar deadline = Calendar.getInstance();
-
-            deadline.setTime(taskDate);
-            deadline.set(
-                    Calendar.HOUR_OF_DAY,
-                    23
-            );
-            deadline.set(Calendar.MINUTE, 59);
-            deadline.set(Calendar.SECOND, 59);
-            deadline.set(Calendar.MILLISECOND, 999);
-
-            return deadline.getTimeInMillis()
-                    < System.currentTimeMillis();
-
-        } catch (Exception e) {
-            return false;
+            cursor.close();
         }
     }
 
@@ -540,6 +493,7 @@ public class MyTasks extends AppCompatActivity {
             String date,
             String priority,
             String fileName,
+            int taskId,
             int position
     ) {
 
@@ -620,7 +574,7 @@ public class MyTasks extends AppCompatActivity {
                         + "📅 Deadline: " + date + "\n"
                         + "⭐ Priority: " + cleanPriority(priority);
 
-        if (!fileName.equals("No file attached")) {
+        if (fileName != null && !fileName.equals("No file attached")) {
             detailsText += "\n📎 " + fileName;
         }
 
@@ -652,7 +606,7 @@ public class MyTasks extends AppCompatActivity {
 
         card.addView(doneButton, doneParams);
 
-        doneButton.setOnClickListener(v -> removeTask(position));
+        doneButton.setOnClickListener(v -> completeTask(taskId));
 
         tasksContainer.addView(card);
     }
@@ -680,6 +634,10 @@ public class MyTasks extends AppCompatActivity {
 
     private String cleanPriority(String priority) {
 
+        if (priority == null) {
+            return "Medium";
+        }
+
         return priority
                 .replace("🔴", "")
                 .replace("🟠", "")
@@ -687,29 +645,19 @@ public class MyTasks extends AppCompatActivity {
                 .trim();
     }
 
-    private void removeTask(int position) {
+    private void completeTask(int taskId) {
 
-        try {
+        int result = databaseHelper.completeTask(taskId);
 
-            JSONArray tasks = new JSONArray(
-                    preferences.getString("tasks", "[]")
-            );
+        if (result > 0) {
 
-            if (position >= 0 && position < tasks.length()) {
+            loadTasks();
 
-                tasks.remove(position);
+            showMessage("Task Completed!");
 
-                preferences.edit()
-                        .putString("tasks", tasks.toString())
-                        .apply();
+        } else {
 
-                loadTasks();
-
-                showMessage("Task Completed!");
-            }
-
-        } catch (JSONException e) {
-            e.printStackTrace();
+            showMessage("Error completing task");
         }
     }
 
