@@ -16,6 +16,7 @@
         android:background="#F7F8FC">
 
         <ScrollView
+            android:id="@+id/homeScrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true">
@@ -161,6 +162,7 @@
                                 android:textColor="#556075"
                                 android:textSize="13sp" />
                         </LinearLayout>
+
                     </LinearLayout>
 
                     <ProgressBar
@@ -180,6 +182,7 @@
                         android:text="65% of your daily plan completed"
                         android:textColor="#556075"
                         android:textSize="12sp" />
+
                 </LinearLayout>
 
                 <TextView
@@ -232,6 +235,7 @@
                         app:iconPadding="8dp"
                         app:iconSize="32dp"
                         app:iconTint="@color/white" />
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -275,6 +279,79 @@
                         app:iconPadding="8dp"
                         app:iconSize="32dp"
                         app:iconTint="@color/white" />
+
+                </LinearLayout>
+
+                <!-- Quick Notes Section -->
+
+                <LinearLayout
+                    android:id="@+id/quickNotesSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Quick Notes 📝"
+                        android:textColor="#17365D"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etNoteTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_overview"
+                        android:backgroundTint="#FFFFFF"
+                        android:hint="Note title"
+                        android:padding="14dp"
+                        android:textColor="#17365D"
+                        android:textColorHint="#8892A0"
+                        android:singleLine="true" />
+
+                    <EditText
+                        android:id="@+id/etNoteContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_overview"
+                        android:backgroundTint="#FFFFFF"
+                        android:hint="Write something..."
+                        android:padding="14dp"
+                        android:textColor="#17365D"
+                        android:textColorHint="#8892A0"
+                        android:inputType="textMultiLine"
+                        android:gravity="top" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Add Note"
+                        android:textColor="@color/white"
+                        app:backgroundTint="@color/navy_blue"
+                        app:cornerRadius="12dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="Your Notes"
+                        android:textColor="#17365D"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/notesContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
                 </LinearLayout>
 
                 <View
@@ -283,7 +360,10 @@
 
             </LinearLayout>
         </ScrollView>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Navigation Drawer -->
 
     <LinearLayout
         android:id="@+id/navigationDrawer"
@@ -317,7 +397,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="🎓"
-                        android:textSize="45sp"/>
+                        android:textSize="45sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -326,7 +406,7 @@
                         android:textColor="#FFFFFF"
                         android:textSize="25sp"
                         android:textStyle="bold"
-                        android:layout_marginTop="8dp"/>
+                        android:layout_marginTop="8dp" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -334,7 +414,8 @@
                         android:text="Your academic life, organized."
                         android:textColor="#DCE6F5"
                         android:textSize="13sp"
-                        android:layout_marginTop="6dp"/>
+                        android:layout_marginTop="6dp" />
+
                 </LinearLayout>
 
                 <TextView
@@ -346,7 +427,7 @@
                     android:textSize="15sp"
                     android:gravity="center"
                     android:layout_marginTop="18dp"
-                    android:layout_marginBottom="10dp"/>
+                    android:layout_marginBottom="10dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -366,7 +447,7 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
 
                     <TextView
                         android:id="@+id/navSubjects"
@@ -381,7 +462,7 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
 
                     <TextView
                         android:id="@+id/navTasks"
@@ -396,7 +477,8 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -417,7 +499,7 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
 
                     <TextView
                         android:id="@+id/navSmartStudyPlanner"
@@ -434,6 +516,13 @@
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
                     <TextView
                         android:id="@+id/navGPA"
                         android:layout_width="0dp"
@@ -447,7 +536,23 @@
                         android:textStyle="bold"
                         android:textSize="13sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
+
+                    <TextView
+                        android:id="@+id/navBluetooth"
+                        android:layout_width="0dp"
+                        android:layout_height="100dp"
+                        android:layout_weight="1"
+                        android:layout_margin="4dp"
+                        android:background="#E8F8F5"
+                        android:gravity="center"
+                        android:text="ᛒ&#10;Bluetooth"
+                        android:textColor="#17365D"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
                 </LinearLayout>
 
                 <TextView
@@ -459,7 +564,7 @@
                     android:textSize="15sp"
                     android:gravity="center"
                     android:layout_marginTop="18dp"
-                    android:layout_marginBottom="10dp"/>
+                    android:layout_marginBottom="10dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -479,7 +584,7 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
 
                     <TextView
                         android:id="@+id/navStatistics"
@@ -494,22 +599,8 @@
                         android:textStyle="bold"
                         android:textSize="13sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
 
-                    <TextView
-                        android:id="@+id/navProgress"
-                        android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_weight="1"
-                        android:layout_margin="4dp"
-                        android:background="#DDF5F3"
-                        android:gravity="center"
-                        android:text="📊&#10;Study Progress"
-                        android:textColor="#17365D"
-                        android:textStyle="bold"
-                        android:textSize="13sp"
-                        android:clickable="true"
-                        android:focusable="true"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -530,7 +621,7 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
 
                     <TextView
                         android:id="@+id/navNearbyPlaces"
@@ -545,7 +636,8 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
+
                 </LinearLayout>
 
                 <TextView
@@ -557,7 +649,7 @@
                     android:textSize="15sp"
                     android:gravity="center"
                     android:layout_marginTop="18dp"
-                    android:layout_marginBottom="10dp"/>
+                    android:layout_marginBottom="10dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -577,7 +669,7 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
 
                     <TextView
                         android:id="@+id/navSettings"
@@ -592,7 +684,8 @@
                         android:textStyle="bold"
                         android:textSize="14sp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true" />
+
                 </LinearLayout>
 
                 <TextView
@@ -603,7 +696,7 @@
                     android:textSize="13sp"
                     android:gravity="center"
                     android:layout_marginTop="20dp"
-                    android:layout_marginBottom="16dp"/>
+                    android:layout_marginBottom="16dp" />
 
             </LinearLayout>
         </ScrollView>

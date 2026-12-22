@@ -1,14 +1,16 @@
-
 package com.example.studentplanner;
 
+import android.Manifest;
 import android.app.AlarmManager;
 import android.app.DatePickerDialog;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Base64;
 import android.view.Gravity;
@@ -24,6 +26,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.app.NotificationManagerCompat;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -65,6 +70,7 @@ public class MyTasks extends AppCompatActivity {
         setContentView(R.layout.activity_main2);
 
         NotificationHelper.createChannel(this);
+        requestNotificationPermission();
 
         etTaskName = findViewById(R.id.etTaskName);
         etTaskCount = findViewById(R.id.etTaskCount);
@@ -134,6 +140,26 @@ public class MyTasks extends AppCompatActivity {
 
         if (databaseHelper != null) {
             loadTasks();
+        }
+    }
+
+    private void requestNotificationPermission() {
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED) {
+
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{
+                                Manifest.permission.POST_NOTIFICATIONS
+                        },
+                        100
+                );
+            }
         }
     }
 
@@ -390,9 +416,12 @@ public class MyTasks extends AppCompatActivity {
             return;
         }
 
+        int taskId = (int) result;
+
         long dueDateMillis = convertDateToMillis(selectedDate);
 
         scheduleReminder(
+                taskId,
                 name,
                 dueDateMillis,
                 reminderPosition
@@ -562,7 +591,10 @@ public class MyTasks extends AppCompatActivity {
         taskName.setText(name);
         taskName.setTextSize(17);
         taskName.setTextColor(Color.parseColor("#17365D"));
-        taskName.setTypeface(null, android.graphics.Typeface.BOLD);
+        taskName.setTypeface(
+                null,
+                android.graphics.Typeface.BOLD
+        );
 
         information.addView(taskName);
 
@@ -651,17 +683,19 @@ public class MyTasks extends AppCompatActivity {
 
         if (result > 0) {
 
+            cancelReminder(taskId);
+
             loadTasks();
 
             showMessage("Task Completed!");
 
         } else {
-
             showMessage("Error completing task");
         }
     }
 
     private void scheduleReminder(
+            int taskId,
             String taskName,
             long dueDateMillis,
             int reminderOption
@@ -698,13 +732,14 @@ public class MyTasks extends AppCompatActivity {
         );
 
         intent.putExtra("taskName", taskName);
+        intent.putExtra("taskId", taskId);
 
         PendingIntent pendingIntent = PendingIntent.getBroadcast(
                 this,
-                (int) (dueDateMillis % Integer.MAX_VALUE),
+                taskId,
                 intent,
-                PendingIntent.FLAG_UPDATE_CURRENT
-                        | PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_UPDATE_CURRENT |
+                        PendingIntent.FLAG_IMMUTABLE
         );
 
         AlarmManager alarmManager =
@@ -718,6 +753,36 @@ public class MyTasks extends AppCompatActivity {
                     pendingIntent
             );
         }
+    }
+
+    private void cancelReminder(int taskId) {
+
+        Intent intent = new Intent(
+                this,
+                TaskReminderreceiver.class
+        );
+
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                this,
+                taskId,
+                intent,
+                PendingIntent.FLAG_NO_CREATE |
+                        PendingIntent.FLAG_IMMUTABLE
+        );
+
+        if (pendingIntent != null) {
+
+            AlarmManager alarmManager =
+                    (AlarmManager) getSystemService(ALARM_SERVICE);
+
+            if (alarmManager != null) {
+                alarmManager.cancel(pendingIntent);
+            }
+
+            pendingIntent.cancel();
+        }
+
+        NotificationManagerCompat.from(this).cancel(taskId);
     }
 
     private long convertDateToMillis(String date) {

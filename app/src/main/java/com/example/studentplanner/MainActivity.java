@@ -1,4 +1,3 @@
-
 package com.example.studentplanner;
 
 import android.content.Intent;
@@ -23,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     TextView navNearbyPlaces;
     TextView navGPA;
     TextView navStatistics;
+    TextView navBluetooth;
 
     DatabaseHelper databaseHelper;
 
@@ -55,6 +55,18 @@ public class MainActivity extends AppCompatActivity {
         navNearbyPlaces = findViewById(R.id.navNearbyPlaces);
         navGPA = findViewById(R.id.navGPA);
         navStatistics = findViewById(R.id.navStatistics);
+        navBluetooth = findViewById(R.id.navBluetooth);
+
+        navBluetooth.setOnClickListener(v -> {
+            drawerLayout.closeDrawers();
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    BluetoothActivity.class
+            );
+
+            startActivity(intent);
+        });
 
         navGPA.setOnClickListener(v -> {
             drawerLayout.closeDrawers();
@@ -115,7 +127,11 @@ public class MainActivity extends AppCompatActivity {
         navNearbyPlaces.setOnClickListener(v -> {
             drawerLayout.closeDrawers();
 
-            Intent intent = new Intent(MainActivity.this, NearbyPlacesActivity.class);
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    NearbyPlacesActivity.class
+            );
+
             startActivity(intent);
         });
 
