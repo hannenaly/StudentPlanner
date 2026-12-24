@@ -721,6 +721,7 @@ public class MyTasks extends AppCompatActivity {
                 reminderTime -= 2 * 24 * 60 * 60 * 1000L;
                 break;
         }
+        reminderTime = System.currentTimeMillis() + 60 * 1000L; // للتجربة بس
 
         if (reminderTime <= System.currentTimeMillis()) {
             return;

@@ -439,19 +439,21 @@ public class StudyScheduleActivity extends AppCompatActivity {
     }
 
     private int getExamTime(String subject, String dateKey) {
-        try {
-            JSONArray exams = new JSONArray(getSharedPreferences(
-                    "MyExams", MODE_PRIVATE).getString("exams", "[]"));
-            for (int i = 0; i < exams.length(); i++) {
-                JSONObject exam = exams.getJSONObject(i);
-                String examDate = exam.optString("date", "").replace("-", "");
-                if (subject.equalsIgnoreCase(exam.optString("subject"))
-                        && dateKey.equals(examDate)) {
-                    return parse24HourTime(exam.optString("time", "23:59"));
-                }
+        android.database.Cursor cursor = new DatabaseHelper(this).getAllExams();
+        int result = 23 * 60 + 59;
+        while (cursor.moveToNext()) {
+            String examSubject = cursor.getString(cursor.getColumnIndexOrThrow("subject"));
+            String examDate = cursor.getString(cursor.getColumnIndexOrThrow("date"));
+            if (subject.equalsIgnoreCase(examSubject)
+                    && examDate != null
+                    && dateKey.equals(examDate.replace("-", ""))) {
+                result = parse24HourTime(
+                        cursor.getString(cursor.getColumnIndexOrThrow("time")));
+                break;
             }
-        } catch (Exception ignored) { }
-        return 23 * 60 + 59;
+        }
+        cursor.close();
+        return result;
     }
 
     private int parse24HourTime(String value) {

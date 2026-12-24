@@ -1,4 +1,3 @@
-
 package com.example.studentplanner;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -608,17 +607,14 @@ public class SmartStudyPlanner extends AppCompatActivity {
                            Calendar today,
                            SimpleDateFormat dateKey) {
 
-        SharedPreferences taskPrefs =
-                getSharedPreferences("MyTasks", MODE_PRIVATE);
-
         SimpleDateFormat taskFormat =
                 new SimpleDateFormat("d/M/yyyy", Locale.getDefault());
 
         taskFormat.setLenient(false);
 
         try {
-            JSONArray tasks = new JSONArray(
-                    taskPrefs.getString("tasks", "[]"));
+            JSONArray tasks = rowsToJson(
+                    new com.example.studentplanner.DatabaseHelper(this).getActiveTasks());
 
             for (int i = 0; i < tasks.length(); i++) {
 
@@ -700,6 +696,20 @@ public class SmartStudyPlanner extends AppCompatActivity {
         }
     }
 
+    // Reads database rows into the same JSON shape the planner already uses
+    private JSONArray rowsToJson(android.database.Cursor cursor) throws org.json.JSONException {
+        JSONArray rows = new JSONArray();
+        while (cursor.moveToNext()) {
+            JSONObject row = new JSONObject();
+            for (int c = 0; c < cursor.getColumnCount(); c++) {
+                row.put(cursor.getColumnName(c), cursor.getString(c));
+            }
+            rows.put(row);
+        }
+        cursor.close();
+        return rows;
+    }
+
     private int estimateTaskMinutes(String taskType, int count) {
 
         int minutesPerUnit = 45;
@@ -734,17 +744,14 @@ public class SmartStudyPlanner extends AppCompatActivity {
                            Calendar today,
                            SimpleDateFormat dateKey) {
 
-        SharedPreferences examPrefs =
-                getSharedPreferences("MyExams", MODE_PRIVATE);
-
         SimpleDateFormat examFormat =
                 new SimpleDateFormat("yyyy-MM-dd", Locale.US);
 
         examFormat.setLenient(false);
 
         try {
-            JSONArray exams = new JSONArray(
-                    examPrefs.getString("exams", "[]"));
+            JSONArray exams = rowsToJson(
+                    new com.example.studentplanner.DatabaseHelper(this).getAllExams());
 
             for (int i = 0; i < exams.length(); i++) {
 
