@@ -1,10 +1,19 @@
 package com.example.studentplanner;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
 
 public class MenuActivity extends AppCompatActivity {
 
@@ -12,8 +21,6 @@ public class MenuActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu);
-
-        findViewById(R.id.navHome).setOnClickListener(v -> finish());
 
         open(R.id.navSubjects, MySubjects.class);
         open(R.id.navTasks, MyTasks.class);
@@ -28,17 +35,70 @@ public class MenuActivity extends AppCompatActivity {
         findViewById(R.id.navAbout).setOnClickListener(v ->
                 Toast.makeText(this, "Student Planner App", Toast.LENGTH_SHORT).show());
 
-        addLogoutButton();
+        findViewById(R.id.navNotes).setOnClickListener(v ->
+                Toast.makeText(this, "Coming soon", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.navSettings).setOnClickListener(v ->
+                Toast.makeText(this, "Coming soon", Toast.LENGTH_SHORT).show());
+
+        styleMenu();
+        setupLogoutButton();
+        setupBottomNav();
     }
 
-    private void addLogoutButton() {
-        // The list that holds the menu rows
-        android.view.ViewGroup list = (android.view.ViewGroup)
-                findViewById(R.id.navAbout).getParent().getParent();
+    // نفس ألوان وأيقونات المنيو القديمة
+    private void styleMenu() {
+        style(R.id.navSubjects, "📚", "#EAF0FC");
+        style(R.id.navTasks, "📋", "#E8F8F5");
+        style(R.id.navExams, "📝", "#FCE8ED");
+        style(R.id.navSmartStudyPlanner, "📅", "#F0EAFE");
+        style(R.id.navGPA, "🎓", "#EAF0FC");
+        style(R.id.navTimer, "⏱️", "#FFF0D6");
+        style(R.id.navStatistics, "📈", "#EAF0FC");
+        style(R.id.navNearbyPlaces, "📍", "#DDF5F3");
+        style(R.id.navBluetooth, "ᛒ", "#E8F8F5");
+        style(R.id.navNotes, "📝", "#F0EAFE");
+        style(R.id.navAbout, "ℹ️", "#EAF0FC");
+        style(R.id.navSettings, "⚙️", "#E5EAF2");
+    }
 
-        android.widget.Button logout = new android.widget.Button(this);
-        logout.setText("Log out");
-        list.addView(logout);
+    private void style(int viewId, String emoji, String hex) {
+        MaterialButton button = findViewById(viewId);
+        button.setIcon(null);
+
+        // حجم الأيقونة بالنسبة للكلام
+        SpannableString text =
+                new SpannableString(emoji + "   " + button.getText());
+        text.setSpan(new RelativeSizeSpan(1.6f), 0, emoji.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        button.setText(text);
+
+        button.setBackgroundTintList(
+                ColorStateList.valueOf(Color.parseColor(hex)));
+
+        // تخانة الكارت وحجم الكلام
+        button.getLayoutParams().height =
+                (int) (100 * getResources().getDisplayMetrics().density);
+        button.setTextSize(18);
+    }
+
+    private void setupBottomNav() {
+        BottomNavigationView nav = findViewById(R.id.bottomNav);
+        nav.setSelectedItemId(R.id.nav_services);
+
+        nav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_home) {
+                finish();
+            } else if (item.getItemId() == R.id.nav_tasks) {
+                startActivity(new Intent(this, FocusModeActivity.class));
+                finish();
+            }
+            return true;
+        });
+    }
+
+    private void setupLogoutButton() {
+        View logout = findViewById(R.id.btnLogout);
 
         logout.setOnClickListener(v -> {
             logout.setEnabled(false);

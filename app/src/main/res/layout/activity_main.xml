@@ -13,8 +13,10 @@
     <ScrollView
         android:id="@+id/homeScrollView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -22,17 +24,6 @@
             android:orientation="vertical"
             android:padding="20dp"
             android:background="#F7F8FC">
-
-            <TextView
-                android:id="@+id/btnOpenDrawer"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="☰"
-                android:textSize="30sp"
-                android:textColor="#17365D"
-                android:gravity="center"
-                android:clickable="true"
-                android:focusable="true" />
 
             <ImageView
                 android:id="@+id/imageView3"
@@ -86,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_overview"
-                android:backgroundTint="#527FC7"
+                android:backgroundTint="#FFFFFF"
                 android:orientation="vertical"
                 android:padding="18dp">
 
@@ -105,11 +96,6 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <View
-                        android:layout_width="1dp"
-                        android:layout_height="40dp"
-                        android:background="#6685A5" />
-
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -121,7 +107,7 @@
                             android:id="@+id/tvTasksCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="3"
+                            android:text="0"
                             android:textColor="@color/navy_blue"
                             android:textSize="26sp"
                             android:textStyle="bold" />
@@ -145,7 +131,7 @@
                             android:id="@+id/tvSubjectsCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="2"
+                            android:text="0"
                             android:textColor="@color/navy_blue"
                             android:textSize="26sp"
                             android:textStyle="bold" />
@@ -161,20 +147,22 @@
                 </LinearLayout>
 
                 <ProgressBar
+                    android:id="@+id/progressTasks"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
                     android:layout_height="8dp"
                     android:layout_marginTop="16dp"
                     android:max="100"
-                    android:progress="65"
+                    android:progress="0"
                     android:progressBackgroundTint="#CBD5E1"
                     android:progressTint="@color/navy_blue" />
 
                 <TextView
+                    android:id="@+id/tvProgress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="65% of your daily plan completed"
+                    android:text="No tasks yet"
                     android:textColor="#556075"
                     android:textSize="12sp" />
 
@@ -277,8 +265,6 @@
 
             </LinearLayout>
 
-            <!-- Quick Notes Section -->
-
             <LinearLayout
                 android:id="@+id/quickNotesSection"
                 android:layout_width="match_parent"
@@ -355,5 +341,17 @@
 
         </LinearLayout>
     </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:theme="@style/NavTheme"
+        app:itemIconTint="@color/nav_item"
+        app:itemTextColor="@color/nav_item"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

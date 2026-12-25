@@ -4,333 +4,322 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF"
+    android:background="#F7F8FC"
     android:fitsSystemWindows="true">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="20dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="190dp"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="#17365D"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🎓"
-                    android:textSize="45sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Student Planner"
-                    android:textColor="#FFFFFF"
-                    android:textSize="25sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="8dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Your academic life, organized."
-                    android:textColor="#DCE6F5"
-                    android:textSize="13sp"
-                    android:layout_marginTop="6dp" />
-
-            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Services"
+                android:textColor="@color/navy_blue"
+                android:textSize="26sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ACADEMIC"
-                android:textColor="#17365D"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp"
+                android:text="Academic"
+                android:textColor="@color/navy_blue"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navSubjects"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="My Subjects"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                android:textSize="15sp"
-                android:gravity="center"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="10dp" />
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_my_subjects"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
 
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navTasks"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/navHome"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#EAF0FC"
-                    android:gravity="center"
-                    android:text="🏠&#10;Home"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-                <TextView
-                    android:id="@+id/navSubjects"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#EAF0FC"
-                    android:gravity="center"
-                    android:text="📚&#10;My Subjects"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-                <TextView
-                    android:id="@+id/navTasks"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#E8F8F5"
-                    android:gravity="center"
-                    android:text="📋&#10;My Tasks"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/navExams"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#FCE8ED"
-                    android:gravity="center"
-                    android:text="📝&#10;Exams"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-                <TextView
-                    android:id="@+id/navSmartStudyPlanner"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_margin="4dp"
-                    android:layout_weight="1"
-                    android:background="#F0EAFE"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="📅&#10;Smart Study"
-                    android:textColor="#17365D"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/navGPA"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#EAF0FC"
-                    android:gravity="center"
-                    android:text="🎓&#10;GPA Calculator"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="13sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-                <TextView
-                    android:id="@+id/navBluetooth"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#E8F8F5"
-                    android:gravity="center"
-                    android:text="ᛒ&#10;Bluetooth"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="STUDY TOOLS"
-                android:textColor="#17365D"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="My Tasks"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                android:textSize="15sp"
-                android:gravity="center"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="10dp" />
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_my_tasks"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
 
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navExams"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/navTimer"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#FFF0D6"
-                    android:gravity="center"
-                    android:text="⏱️&#10;Study Timer"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-                <TextView
-                    android:id="@+id/navStatistics"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#EAF0FC"
-                    android:gravity="center"
-                    android:text="📈&#10;Study Statistics"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="13sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/navNotes"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#F0EAFE"
-                    android:gravity="center"
-                    android:text="📝&#10;Quick Notes"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-                <TextView
-                    android:id="@+id/navNearbyPlaces"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#DDF5F3"
-                    android:gravity="center"
-                    android:text="📍&#10;Nearby Places"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="OTHER"
-                android:textColor="#17365D"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="Exams"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                android:textSize="15sp"
-                android:gravity="center"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="10dp" />
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_completed_tasks"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
 
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navSmartStudyPlanner"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="Smart Study"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_study_schedule"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
 
-                <TextView
-                    android:id="@+id/navAbout"
-                    android:layout_width="0dp"
-                    android:layout_height="90dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#EAF0FC"
-                    android:gravity="center"
-                    android:text="ℹ️&#10;About App"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-                <TextView
-                    android:id="@+id/navSettings"
-                    android:layout_width="0dp"
-                    android:layout_height="90dp"
-                    android:layout_weight="1"
-                    android:layout_margin="4dp"
-                    android:background="#E5EAF2"
-                    android:gravity="center"
-                    android:text="⚙️&#10;Settings"
-                    android:textColor="#17365D"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:clickable="true"
-                    android:focusable="true" />
-
-            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navGPA"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="GPA Calculator"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_gpa"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Plan • Study • Achieve"
-                android:textColor="#7890AE"
-                android:textSize="13sp"
-                android:gravity="center"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp"
+                android:text="Study tools"
+                android:textColor="@color/navy_blue"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navTimer"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="Study Timer"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_timer"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navStatistics"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="Study Statistics"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_stats"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navNearbyPlaces"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="Nearby Places"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_place"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navBluetooth"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="Bluetooth"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_bluetooth"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navNotes"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:text="Quick Notes"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@android:drawable/ic_menu_edit"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp"
+                android:text="Other"
+                android:textColor="@color/navy_blue"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navAbout"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="About App"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_info"
+                app:iconGravity="start"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navSettings"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:text="Settings"
+                android:textAllCaps="false"
+                android:textColor="@color/navy_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="16dp"
+                app:icon="@android:drawable/ic_menu_preferences"
+                app:iconPadding="16dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/navy_blue" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:text="Log out"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/navy_blue"
+                app:cornerRadius="16dp" />
         </LinearLayout>
     </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:theme="@style/NavTheme"
+        app:itemIconTint="@color/nav_item"
+        app:itemTextColor="@color/nav_item"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav" />
 </LinearLayout>

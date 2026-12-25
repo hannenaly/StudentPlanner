@@ -52,7 +52,7 @@ public class LoginActivity extends AppCompatActivity {
         root.setPadding(dp(20), dp(28), dp(20), dp(24));
 
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.s);
+        logo.setImageResource(R.drawable.cccc);
         root.addView(logo, new LinearLayout.LayoutParams(dp(120), dp(120)));
 
         root.addView(text("Student Planner", 26, "#243B64", true), spaced(10));
