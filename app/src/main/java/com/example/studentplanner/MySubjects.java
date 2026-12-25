@@ -121,6 +121,9 @@ public class MySubjects extends AppCompatActivity {
 
             while (cursor.moveToNext()) {
 
+                int subjectId = cursor.getInt(
+                        cursor.getColumnIndexOrThrow("id"));
+
                 String subjectName = cursor.getString(
                         cursor.getColumnIndexOrThrow("subjectName"));
 
@@ -137,6 +140,7 @@ public class MySubjects extends AppCompatActivity {
                         cursor.getColumnIndexOrThrow("room"));
 
                 addSubjectCard(
+                        subjectId,
                         subjectName,
                         doctorName,
                         creditHours,
@@ -149,7 +153,8 @@ public class MySubjects extends AppCompatActivity {
         }
     }
 
-    private void addSubjectCard(String subjectName,
+    private void addSubjectCard(int subjectId,
+                                String subjectName,
                                 String doctorName,
                                 String creditHours,
                                 String section,
@@ -274,6 +279,20 @@ public class MySubjects extends AppCompatActivity {
             intent.putExtra("room", room);
 
             startActivity(intent);
+        });
+
+        // Long press on a subject to delete it
+        card.setOnLongClickListener(v -> {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("Delete Subject")
+                    .setMessage("Delete \"" + subjectName + "\"? Its tasks and exams will stay.")
+                    .setPositiveButton("Delete", (dialog, which) -> {
+                        databaseHelper.deleteSubject(subjectId);
+                        loadSubjects();
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
+            return true;
         });
 
         subjectsContainer.addView(card);

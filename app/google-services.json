@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "591872564733",
+    "project_id": "student-planner-22e05",
+    "storage_bucket": "student-planner-22e05.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:591872564733:android:89a57cdf43fc441f2e0d94",
+        "android_client_info": {
+          "package_name": "com.mohamed.studentplanner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjvuYxAFnaAu-msOfC-a5hQW9r4FWfIX8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

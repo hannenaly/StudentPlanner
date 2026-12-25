@@ -27,6 +27,39 @@ public class MenuActivity extends AppCompatActivity {
 
         findViewById(R.id.navAbout).setOnClickListener(v ->
                 Toast.makeText(this, "Student Planner App", Toast.LENGTH_SHORT).show());
+
+        addLogoutButton();
+    }
+
+    private void addLogoutButton() {
+        // The list that holds the menu rows
+        android.view.ViewGroup list = (android.view.ViewGroup)
+                findViewById(R.id.navAbout).getParent().getParent();
+
+        android.widget.Button logout = new android.widget.Button(this);
+        logout.setText("Log out");
+        list.addView(logout);
+
+        logout.setOnClickListener(v -> {
+            logout.setEnabled(false);
+            Toast.makeText(this, "Saving your data... (needs internet)",
+                    Toast.LENGTH_LONG).show();
+
+            // Sign out only after the data is safely online
+            CloudSync.upload(this, (success, error) -> {
+                if (success) {
+                    CloudSync.signOut(this);
+                    Intent intent = new Intent(this, LoginActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                } else {
+                    logout.setEnabled(true);
+                    Toast.makeText(this, "Could not save: " + error,
+                            Toast.LENGTH_LONG).show();
+                }
+            });
+        });
     }
 
     // Opens the screen and closes the menu, so Back returns to Home.

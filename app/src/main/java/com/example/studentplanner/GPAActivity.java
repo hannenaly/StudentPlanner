@@ -162,6 +162,9 @@ public class GPAActivity extends AppCompatActivity {
 
             while (cursor.moveToNext()) {
 
+                int courseId = cursor.getInt(
+                        cursor.getColumnIndexOrThrow("id"));
+
                 String name = cursor.getString(
                         cursor.getColumnIndexOrThrow("courseName"));
 
@@ -189,6 +192,20 @@ public class GPAActivity extends AppCompatActivity {
                         );
 
                 params.setMargins(0, 8, 0, 8);
+
+                // Long press on a course to delete it
+                courseView.setOnLongClickListener(v -> {
+                    new android.app.AlertDialog.Builder(this)
+                            .setTitle("Delete Course")
+                            .setMessage("Delete \"" + name + "\"?")
+                            .setPositiveButton("Delete", (dialog, which) -> {
+                                databaseHelper.deleteGpaCourse(courseId);
+                                loadCourses();
+                            })
+                            .setNegativeButton("Cancel", null)
+                            .show();
+                    return true;
+                });
 
                 coursesContainer.addView(courseView, params);
             }

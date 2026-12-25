@@ -357,8 +357,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
 
         db.execSQL(
-                String.format("INSERT INTO StudyStats (studyDate, studyMinutes) VALUES (?, ?) ON CONFLICT(studyDate) DO UPDATE SET studyMinutes = studyMinutes + excluded.studyMinutes"),
-                new Object[]{date, minutes}
+                "INSERT OR IGNORE INTO StudyStats (studyDate, studyMinutes) VALUES (?, 0)",
+                new Object[]{date}
+        );
+        db.execSQL(
+                "UPDATE StudyStats SET studyMinutes = studyMinutes + ? WHERE studyDate = ?",
+                new Object[]{minutes, date}
         );
     }
 

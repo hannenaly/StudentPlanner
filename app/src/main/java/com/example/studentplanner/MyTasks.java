@@ -640,6 +640,21 @@ public class MyTasks extends AppCompatActivity {
 
         doneButton.setOnClickListener(v -> completeTask(taskId));
 
+        // Long press on a task to delete it
+        card.setOnLongClickListener(v -> {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("Delete Task")
+                    .setMessage("Delete \"" + name + "\"?")
+                    .setPositiveButton("Delete", (dialog, which) -> {
+                        databaseHelper.deleteTask(taskId);
+                        cancelReminder(taskId);
+                        loadTasks();
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
+            return true;
+        });
+
         tasksContainer.addView(card);
     }
 
@@ -721,7 +736,6 @@ public class MyTasks extends AppCompatActivity {
                 reminderTime -= 2 * 24 * 60 * 60 * 1000L;
                 break;
         }
-        reminderTime = System.currentTimeMillis() + 60 * 1000L; // للتجربة بس
 
         if (reminderTime <= System.currentTimeMillis()) {
             return;

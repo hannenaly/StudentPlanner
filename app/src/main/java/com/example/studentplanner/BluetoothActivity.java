@@ -431,6 +431,21 @@ public class BluetoothActivity extends Activity {
             return;
         }
 
+        // Android 12+ hides discovered devices without location permission
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
+
+            requestPermissions(
+                    new String[]{
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION
+                    },
+                    REQUEST_PERMISSIONS
+            );
+            setStatus("Allow precise location, then search again");
+            return;
+        }
+
         try {
 
             if (!bluetoothAdapter.isEnabled()) {
@@ -953,19 +968,55 @@ public class BluetoothActivity extends Activity {
         runOnUiThread(() -> {
 
             tvFileInfo.setText(
-                    "Received: " + finalDestination.getName()
+                    "Received: " + finalDestination.getName() + "  (tap to open)"
             );
+            tvFileInfo.setOnClickListener(v -> openReceivedFile(finalDestination));
 
             tvMessages.append(
                     "\nFile received: " + finalDestination.getName()
             );
 
+            if (!isFinishing() && !isDestroyed()) {
+                new android.app.AlertDialog.Builder(this)
+                        .setTitle("File received")
+                        .setMessage(finalDestination.getName())
+                        .setPositiveButton("Open",
+                                (dialog, which) -> openReceivedFile(finalDestination))
+                        .setNegativeButton("Later", null)
+                        .show();
+            }
+        });
+    }
+
+    private void openReceivedFile(File file) {
+
+        try {
+            Uri uri = androidx.core.content.FileProvider.getUriForFile(
+                    this,
+                    getPackageName() + ".provider",
+                    file
+            );
+
+            String name = file.getName();
+            String extension = name.substring(name.lastIndexOf('.') + 1)
+                    .toLowerCase(java.util.Locale.ROOT);
+
+            String mimeType = android.webkit.MimeTypeMap.getSingleton()
+                    .getMimeTypeFromExtension(extension);
+
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(uri, mimeType != null ? mimeType : "*/*");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+            startActivity(intent);
+
+        } catch (Exception e) {
             Toast.makeText(
                     this,
-                    "File received successfully",
-                    Toast.LENGTH_LONG
+                    "No application found to open this file",
+                    Toast.LENGTH_SHORT
             ).show();
-        });
+        }
     }
 
     private void disconnect() {

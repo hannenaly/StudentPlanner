@@ -81,5 +81,8 @@ public class MainActivity extends AppCompatActivity {
 
         updateTaskCount();
         updateSubjectCount();
+
+        // Save the latest changes online
+        CloudSync.upload(this, null);
     }
 }

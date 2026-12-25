@@ -38,12 +38,12 @@
                 android:id="@+id/imageView3"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
+                android:layout_gravity="center"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="4dp"
-                android:layout_gravity="center"
-                android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
-                app:srcCompat="@drawable/s" />
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/cccc" />
 
             <TextView
                 android:layout_width="match_parent"

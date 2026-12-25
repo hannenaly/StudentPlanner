@@ -1,6 +1,6 @@
-
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.studentplanner"
+        applicationId = "com.mohamed.studentplanner"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -39,10 +39,16 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
 
     // Navigation Drawer
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
     implementation(libs.play.services.location)
+
+    // Firebase
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
