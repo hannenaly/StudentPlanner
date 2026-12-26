@@ -142,10 +142,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="8dp"
+                android:backgroundTint="#1D1160"
                 android:text="Add Fixed Event"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="#7C3EF5" />
+                android:textColor="#FFFFFF" />
 
             <LinearLayout
                 android:id="@+id/eventsContainer"
