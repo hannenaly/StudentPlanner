@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
+    android:background="#F4F3F8"
     android:fillViewport="true">
 
     <LinearLayout
@@ -29,7 +29,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="My Study Schedule"
-                    android:textColor="#17365D"
+                    android:textColor="#1D1160"
                     android:textSize="26sp"
                     android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Your personalized weekly plan"
-                    android:textColor="#64748B"
+                    android:textColor="#6F6B85"
                     android:textSize="14sp"
                     android:layout_marginTop="5dp" />
 
@@ -49,7 +49,7 @@
                 android:gravity="center"
                 android:text="📅"
                 android:textSize="30sp"
-                android:background="#E4ECFF" />
+                android:background="#F1ECFE" />
 
         </LinearLayout>
 
@@ -82,7 +82,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Planned Hours"
-                    android:textColor="#64748B"
+                    android:textColor="#6F6B85"
                     android:textSize="12sp" />
 
                 <TextView
@@ -90,7 +90,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0 hrs"
-                    android:textColor="#2457A6"
+                    android:textColor="#73CEF5"
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
@@ -118,7 +118,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Completed"
-                    android:textColor="#64748B"
+                    android:textColor="#6F6B85"
                     android:textSize="12sp" />
 
                 <TextView
@@ -126,7 +126,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textColor="#267348"
+                    android:textColor="#1F8A5F"
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
@@ -139,7 +139,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="📚 Weekly Schedule"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="21sp"
             android:textStyle="bold"
             android:layout_marginBottom="12dp" />
@@ -158,7 +158,7 @@
             android:orientation="vertical"
             android:padding="16dp"
             android:layout_marginTop="12dp"
-            android:background="#FFF4DF"
+            android:background="#FFF4CC"
             android:elevation="2dp">
 
             <TextView
@@ -192,7 +192,7 @@
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#1E3A8A" />
+            android:backgroundTint="#1D1160" />
 
     </LinearLayout>
 

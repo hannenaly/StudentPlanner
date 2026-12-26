@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F6FC"
+    android:background="#F4F3F8"
     android:fillViewport="true"
     android:fitsSystemWindows="true">
 
@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="My Tasks 📋"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -44,8 +44,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="✨ Create New Study Task"
-                android:textColor="#17365D"
+                android:text="Create New Study Task"
+                android:textColor="#1D1160"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="18dp" />
@@ -56,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Task Name"
-                android:textColor="#344563"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
@@ -65,11 +65,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:hint="Example: Study Chapter 2"
-                android:textColor="#17365D"
-                android:textColorHint="#9AA5B5"
+                android:textColor="#1D1160"
+                android:textColorHint="#9D99AE"
                 android:inputType="textCapSentences"
                 android:padding="12dp"
-                android:backgroundTint="#B8C8E0"
+                android:backgroundTint="#CFC9E6"
                 android:layout_marginBottom="16dp" />
 
             <!-- Subject -->
@@ -78,7 +78,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="📚 Subject"
-                android:textColor="#344563"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
@@ -86,7 +86,7 @@
                 android:id="@+id/spSubject"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:backgroundTint="#B8C8E0"
+                android:backgroundTint="#CFC9E6"
                 android:layout_marginBottom="16dp" />
 
             <!-- Task Type -->
@@ -95,7 +95,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="📌 Task Type"
-                android:textColor="#344563"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
@@ -103,7 +103,7 @@
                 android:id="@+id/spTaskType"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:backgroundTint="#B8C8E0"
+                android:backgroundTint="#CFC9E6"
                 android:layout_marginBottom="16dp" />
 
             <!-- Quantity -->
@@ -112,7 +112,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Number of Lectures / Sheets"
-                android:textColor="#344563"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
@@ -121,11 +121,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:hint="Example: 2 (default is 1)"
-                android:textColor="#17365D"
-                android:textColorHint="#9AA5B5"
+                android:textColor="#1D1160"
+                android:textColorHint="#9D99AE"
                 android:inputType="number"
                 android:padding="12dp"
-                android:backgroundTint="#B8C8E0"
+                android:backgroundTint="#CFC9E6"
                 android:layout_marginBottom="16dp" />
 
             <!-- Related File -->
@@ -133,8 +133,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📎 Related Study File (Optional)"
-                android:textColor="#344563"
+                android:text="Related Study File (Optional)"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
@@ -142,7 +142,7 @@
                 android:id="@+id/spRelatedFile"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:backgroundTint="#B8C8E0"
+                android:backgroundTint="#CFC9E6"
                 android:layout_marginBottom="16dp" />
 
             <!-- Deadline -->
@@ -150,8 +150,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📅 Deadline"
-                android:textColor="#344563"
+                android:text="Deadline"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
@@ -161,8 +161,8 @@
                 android:layout_height="52dp"
                 android:text="Select Deadline"
                 android:textAllCaps="false"
-                android:textColor="#17365D"
-                android:backgroundTint="#EAF0FC"
+                android:textColor="#1D1160"
+                android:backgroundTint="#F1ECFE"
                 android:layout_marginBottom="16dp" />
 
             <!-- Priority -->
@@ -170,8 +170,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⭐ Priority"
-                android:textColor="#344563"
+                android:text="Priority"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
@@ -186,14 +186,14 @@
                     android:id="@+id/rbHigh"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🔴 High"
-                    android:textColor="#C0392B" />
+                    android:text="High"
+                    android:textColor="#D64550" />
 
                 <RadioButton
                     android:id="@+id/rbMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🟠 Medium"
+                    android:text="Medium"
                     android:textColor="#B7791F"
                     android:checked="true" />
 
@@ -201,8 +201,8 @@
                     android:id="@+id/rbLow"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🟢 Low"
-                    android:textColor="#267348" />
+                    android:text="Low"
+                    android:textColor="#1F8A5F" />
 
             </RadioGroup>
 
@@ -212,7 +212,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="🔔 Reminder"
-                android:textColor="#344563"
+                android:textColor="#2B2647"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
@@ -220,7 +220,7 @@
                 android:id="@+id/spReminder"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:backgroundTint="#B8C8E0"
+                android:backgroundTint="#CFC9E6"
                 android:layout_marginBottom="18dp" />
 
             <!-- Save Button -->
@@ -234,7 +234,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#17365D" />
+                android:backgroundTint="#1D1160" />
 
         </LinearLayout>
 
@@ -244,7 +244,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="📋 My Study Tasks"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="21sp"
             android:textStyle="bold"
             android:layout_marginTop="28dp"
@@ -265,7 +265,7 @@
             android:text="← Back to Home"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#17365D"
+            android:backgroundTint="#1D1160"
             android:layout_marginTop="20dp"
             android:layout_marginBottom="20dp" />
 

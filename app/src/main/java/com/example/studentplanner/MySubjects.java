@@ -26,10 +26,10 @@ public class MySubjects extends AppCompatActivity {
     DatabaseHelper databaseHelper;
 
     int[] cardColors = {
-            0xFFEAF0FC,
-            0xFFE8F8F5,
-            0xFFFFF6DF,
-            0xFFF7EDFC
+            0xFFF1ECFE,
+            0xFFF1ECFE,
+            0xFFFFF4CC,
+            0xFFF1ECFE
     };
 
     @Override
@@ -210,7 +210,7 @@ public class MySubjects extends AppCompatActivity {
         TextView name = new TextView(this);
         name.setText(subjectName);
         name.setTextSize(18);
-        name.setTextColor(Color.rgb(23, 54, 93));
+        name.setTextColor(Color.rgb(29, 17, 96));
         name.setTypeface(null, android.graphics.Typeface.BOLD);
 
         details.addView(name);
@@ -250,7 +250,7 @@ public class MySubjects extends AppCompatActivity {
         TextView tap = new TextView(this);
         tap.setText("Tap to view details  →");
         tap.setTextSize(12);
-        tap.setTextColor(Color.rgb(23, 54, 93));
+        tap.setTextColor(Color.rgb(29, 17, 96));
 
         LinearLayout.LayoutParams tapParams =
                 new LinearLayout.LayoutParams(

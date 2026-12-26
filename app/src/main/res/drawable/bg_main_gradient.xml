@@ -5,7 +5,7 @@
         android:angle="270"
         android:startColor="#FFFFFF"
         android:centerColor="#FFFFFF"
-        android:endColor="#133863"
+        android:endColor="#1D1160"
         android:centerY="0.75"
         android:type="linear" />
 </shape>

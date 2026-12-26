@@ -533,10 +533,10 @@ public class MyTasks extends AppCompatActivity {
         card.setPadding(dp(14), dp(15), dp(14), dp(15));
 
         int[] colors = {
-                Color.parseColor("#EAF0FC"),
-                Color.parseColor("#E8F8F5"),
-                Color.parseColor("#FFF6DF"),
-                Color.parseColor("#F7EDFC")
+                Color.parseColor("#F1ECFE"),
+                Color.parseColor("#F1ECFE"),
+                Color.parseColor("#FFF4CC"),
+                Color.parseColor("#F1ECFE")
         };
 
         card.setBackground(
@@ -590,7 +590,7 @@ public class MyTasks extends AppCompatActivity {
 
         taskName.setText(name);
         taskName.setTextSize(17);
-        taskName.setTextColor(Color.parseColor("#17365D"));
+        taskName.setTextColor(Color.parseColor("#1D1160"));
         taskName.setTypeface(
                 null,
                 android.graphics.Typeface.BOLD
@@ -612,7 +612,7 @@ public class MyTasks extends AppCompatActivity {
 
         details.setText(detailsText);
         details.setTextSize(12);
-        details.setTextColor(Color.parseColor("#667085"));
+        details.setTextColor(Color.parseColor("#6F6B85"));
         details.setLineSpacing(dp(3), 1);
 
         information.addView(details);
@@ -624,7 +624,7 @@ public class MyTasks extends AppCompatActivity {
         doneButton.setText("Done");
         doneButton.setTextSize(12);
         doneButton.setAllCaps(false);
-        doneButton.setTextColor(Color.parseColor("#267348"));
+        doneButton.setTextColor(Color.parseColor("#1F8A5F"));
         doneButton.setPadding(dp(5), 0, dp(5), 0);
 
         doneButton.setBackground(

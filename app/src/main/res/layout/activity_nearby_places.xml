@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="24dp"
-    android:background="#F7F8FC">
+    android:background="#F4F3F8">
 
     <TextView
         android:layout_width="match_parent"
@@ -14,7 +14,7 @@
         android:text="Nearby Places"
         android:textSize="26sp"
         android:textStyle="bold"
-        android:textColor="#17365D"
+        android:textColor="#1D1160"
         android:gravity="center"
         android:layout_marginBottom="12dp"/>
 
@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:text="Find libraries and cafes around your location"
         android:textSize="15sp"
-        android:textColor="#666666"
+        android:textColor="#6F6B85"
         android:gravity="center"
         android:layout_marginBottom="35dp"/>
 
@@ -35,7 +35,7 @@
         android:textSize="18sp"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
-        android:backgroundTint="#17365D"
+        android:backgroundTint="#1D1160"
         android:layout_marginBottom="18dp"/>
 
     <Button
@@ -46,6 +46,6 @@
         android:textSize="18sp"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
-        android:backgroundTint="#168C83"/>
+        android:backgroundTint="#73CEF5"/>
 
 </LinearLayout>

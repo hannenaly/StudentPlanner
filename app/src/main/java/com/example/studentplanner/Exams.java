@@ -344,7 +344,7 @@ public class Exams extends AppCompatActivity {
 
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(17), dp(16), dp(17), dp(16));
-        card.setBackground(createBackground(0xFFEAF0FC, 18));
+        card.setBackground(createBackground(0xFFF1ECFE, 18));
         card.setElevation(dp(3));
 
         LinearLayout.LayoutParams params =
@@ -360,7 +360,7 @@ public class Exams extends AppCompatActivity {
 
         name.setText("📘  " + subject);
         name.setTextSize(18);
-        name.setTextColor(Color.rgb(23, 54, 93));
+        name.setTextColor(Color.rgb(29, 17, 96));
         name.setTypeface(null, Typeface.BOLD);
 
         card.addView(name);

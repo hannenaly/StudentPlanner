@@ -48,18 +48,18 @@ public class MenuActivity extends AppCompatActivity {
 
     // نفس ألوان وأيقونات المنيو القديمة
     private void styleMenu() {
-        style(R.id.navSubjects, "📚", "#EAF0FC");
-        style(R.id.navTasks, "📋", "#E8F8F5");
+        style(R.id.navSubjects, "📚", "#F1ECFE");
+        style(R.id.navTasks, "📋", "#F1ECFE");
         style(R.id.navExams, "📝", "#FCE8ED");
-        style(R.id.navSmartStudyPlanner, "📅", "#F0EAFE");
-        style(R.id.navGPA, "🎓", "#EAF0FC");
-        style(R.id.navTimer, "⏱️", "#FFF0D6");
-        style(R.id.navStatistics, "📈", "#EAF0FC");
-        style(R.id.navNearbyPlaces, "📍", "#DDF5F3");
-        style(R.id.navBluetooth, "ᛒ", "#E8F8F5");
-        style(R.id.navNotes, "📝", "#F0EAFE");
-        style(R.id.navAbout, "ℹ️", "#EAF0FC");
-        style(R.id.navSettings, "⚙️", "#E5EAF2");
+        style(R.id.navSmartStudyPlanner, "📅", "#F1ECFE");
+        style(R.id.navGPA, "🎓", "#F1ECFE");
+        style(R.id.navTimer, "⏱️", "#FFF4CC");
+        style(R.id.navStatistics, "📈", "#F1ECFE");
+        style(R.id.navNearbyPlaces, "📍", "#F1ECFE");
+        style(R.id.navBluetooth, "ᛒ", "#F1ECFE");
+        style(R.id.navNotes, "📝", "#F1ECFE");
+        style(R.id.navAbout, "ℹ️", "#F1ECFE");
+        style(R.id.navSettings, "⚙️", "#E7E4F0");
     }
 
     private void style(int viewId, String emoji, String hex) {

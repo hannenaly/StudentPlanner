@@ -79,7 +79,7 @@ public class StudyScheduleActivity extends AppCompatActivity {
         if (schedule.length() == 0) {
             TextView empty = createText(
                     "No study sessions found.\nGenerate your plan first.",
-                    16, "#64748B");
+                    16, "#6F6B85");
             empty.setGravity(Gravity.CENTER);
             empty.setPadding(20, 40, 20, 40);
             scheduleContainer.addView(empty);
@@ -104,7 +104,7 @@ public class StudyScheduleActivity extends AppCompatActivity {
 
             if (!date.equals(currentDate)) {
                 currentDate = date;
-                TextView dayTitle = createText(formatDate(date), 18, "#172554");
+                TextView dayTitle = createText(formatDate(date), 18, "#1D1160");
                 dayTitle.setTypeface(null, Typeface.BOLD);
                 dayTitle.setPadding(2, 18, 0, 9);
                 scheduleContainer.addView(dayTitle);
@@ -134,55 +134,55 @@ public class StudyScheduleActivity extends AppCompatActivity {
 
         int bgColor;
         if (status.equals("DONE")) bgColor = Color.parseColor("#E8F5EC");
-        else if (status.equals("PENDING_RESCHEDULE")) bgColor = Color.parseColor("#FFF3DC");
+        else if (status.equals("PENDING_RESCHEDULE")) bgColor = Color.parseColor("#FFF4CC");
         else if (status.equals("MISSED")) bgColor = Color.parseColor("#FCE8E8");
         else if (type.equalsIgnoreCase("Exam")) bgColor = Color.parseColor("#E8F6F0");
-        else bgColor = Color.parseColor("#EAF0FF");
+        else bgColor = Color.parseColor("#F1ECFE");
 
         GradientDrawable background = new GradientDrawable();
         background.setColor(bgColor);
         background.setCornerRadius(dp(18));
-        background.setStroke(dp(1), Color.parseColor("#E0E7F2"));
+        background.setStroke(dp(1), Color.parseColor("#E7E4F0"));
         card.setBackground(background);
         card.setElevation(dp(2));
 
         TextView title = createText(
                 (type.equalsIgnoreCase("Exam") ? "🎓  " : "📝  ") + name,
-                16, "#172554");
+                16, "#1D1160");
         title.setTypeface(null, Typeface.BOLD);
         card.addView(title);
 
         TextView typeText = createText(
                 type.equalsIgnoreCase("Exam") ? "Exam preparation" : "Task",
-                12, type.equalsIgnoreCase("Exam") ? "#267348" : "#2457A6");
+                12, type.equalsIgnoreCase("Exam") ? "#1F8A5F" : "#73CEF5");
         typeText.setPadding(0, dp(4), 0, dp(4));
         card.addView(typeText);
 
-        TextView time = createText("🕒  " + start + " - " + end, 14, "#475569");
+        TextView time = createText("🕒  " + start + " - " + end, 14, "#2B2647");
         card.addView(time);
 
         TextView durationText = createText(
                 String.format(Locale.getDefault(), "⏳  %.1f hours", duration / 60.0),
-                13, "#64748B");
+                13, "#6F6B85");
         durationText.setPadding(0, dp(5), 0, dp(8));
         card.addView(durationText);
 
         if (status.equals("DONE")) {
-            TextView done = createText("✓  Completed", 14, "#267348");
+            TextView done = createText("✓  Completed", 14, "#1F8A5F");
             done.setTypeface(null, Typeface.BOLD);
             card.addView(done);
         } else if (status.equals("MISSED")) {
-            TextView missed = createText("✕  Marked as missed", 14, "#B45353");
+            TextView missed = createText("✕  Marked as missed", 14, "#D64550");
             missed.setTypeface(null, Typeface.BOLD);
             card.addView(missed);
         } else {
             LinearLayout buttons = new LinearLayout(this);
             buttons.setOrientation(LinearLayout.HORIZONTAL);
 
-            Button doneButton = makeButton("✓  Done", "#16804A");
+            Button doneButton = makeButton("✓  Done", "#1F8A5F");
             Button moveButton = makeButton(
                     status.equals("PENDING_RESCHEDULE") ? "Find New Time" : "↻  Reschedule",
-                    "#D97706");
+                    "#73CEF5");
 
             LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
                     0, dp(45), 1);

@@ -532,7 +532,7 @@ public class SubjectDetails extends AppCompatActivity {
         openButton.setAllCaps(false);
         openButton.setTextColor(Color.WHITE);
         openButton.setBackgroundTintList(
-                ColorStateList.valueOf(Color.rgb(23, 54, 93))
+                ColorStateList.valueOf(Color.rgb(29, 17, 96))
         );
 
         LinearLayout.LayoutParams openParams =

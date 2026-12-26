@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F5F9"
+    android:background="#F4F3F8"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,7 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="📚 Subject Details"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="26sp"
             android:textStyle="bold" />
 
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:text="View your subject information and study materials"
-            android:textColor="#777777"
+            android:textColor="#6F6B85"
             android:textSize="14sp" />
 
         <!-- Subject Information -->
@@ -41,7 +41,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Subject Name"
-                android:textColor="#17365D"
+                android:textColor="#1D1160"
                 android:textSize="21sp"
                 android:textStyle="bold" />
 
@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="Doctor: "
-                android:textColor="#444444"
+                android:textColor="#2B2647"
                 android:textSize="16sp" />
 
             <TextView
@@ -60,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
                 android:text="Credit Hours: "
-                android:textColor="#444444"
+                android:textColor="#2B2647"
                 android:textSize="16sp" />
 
             <TextView
@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
                 android:text="Section: "
-                android:textColor="#444444"
+                android:textColor="#2B2647"
                 android:textSize="16sp" />
 
             <TextView
@@ -78,7 +78,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
                 android:text="Room: "
-                android:textColor="#444444"
+                android:textColor="#2B2647"
                 android:textSize="16sp" />
 
         </LinearLayout>
@@ -89,7 +89,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
             android:text="📁 Study Materials"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="21sp"
             android:textStyle="bold" />
 
@@ -98,7 +98,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:background="#EAF0FC"
+            android:background="#F1ECFE"
             android:orientation="vertical"
             android:padding="15dp">
 
@@ -106,7 +106,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="📘 Lectures"
-                android:textColor="#17365D"
+                android:textColor="#1D1160"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -115,7 +115,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#17365D"
+                android:backgroundTint="#1D1160"
                 android:text="+ Add Lecture"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
@@ -133,7 +133,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:background="#E8F8F5"
+            android:background="#F1ECFE"
             android:orientation="vertical"
             android:padding="15dp">
 
@@ -141,7 +141,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="📝 Sheets_Assignments"
-                android:textColor="#168C83"
+                android:textColor="#73CEF5"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -150,7 +150,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#168C83"
+                android:backgroundTint="#73CEF5"
                 android:text="+ Add Sheet / Assignment"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
@@ -168,7 +168,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:background="#FFF6DF"
+            android:background="#FFF4CC"
             android:orientation="vertical"
             android:padding="15dp">
 
@@ -185,7 +185,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#C58A19"
+                android:backgroundTint="#73CEF5"
                 android:text="+ Add Reference"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
@@ -195,7 +195,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#168C83"
+                android:backgroundTint="#73CEF5"
                 android:text="📷 Take Photo"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
@@ -205,7 +205,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#17365D"
+                android:backgroundTint="#1D1160"
                 android:text="🎥 Record Video"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
@@ -225,7 +225,7 @@
             android:layout_height="50dp"
             android:layout_marginTop="25dp"
             android:layout_marginBottom="15dp"
-            android:backgroundTint="#17365D"
+            android:backgroundTint="#1D1160"
             android:text="Back"
             android:textAllCaps="false"
             android:textColor="#FFFFFF" />

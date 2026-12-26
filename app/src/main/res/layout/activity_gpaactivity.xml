@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8FC"
+    android:background="#F4F3F8"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,7 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="GPA Calculator"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="26sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Calculate your semester GPA"
-            android:textColor="#777777"
+            android:textColor="#6F6B85"
             android:textSize="14sp"
             android:layout_marginBottom="24dp"/>
 
@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Course Name"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textStyle="bold"/>
 
         <EditText
@@ -46,7 +46,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Credit Hours"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textStyle="bold"
             android:layout_marginTop="16dp"/>
 
@@ -61,7 +61,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Grade"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textStyle="bold"
             android:layout_marginTop="16dp"/>
 
@@ -75,14 +75,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:backgroundTint="#04315D"
+            android:backgroundTint="#1D1160"
             android:text="Add Course" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Your Courses"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginTop="28dp"/>
@@ -98,13 +98,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Your GPA: 0.00"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="24sp"
             android:textStyle="bold"
             android:gravity="center"
             android:padding="20dp"
             android:layout_marginTop="24dp"
-            android:background="#EAF0FC"/>
+            android:background="#F1ECFE"/>
 
     </LinearLayout>
 </ScrollView>

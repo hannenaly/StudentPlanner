@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8FC"
+    android:background="#F4F3F8"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,7 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Study Statistics"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="26sp"
             android:textStyle="bold" />
 
@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Your academic performance overview"
-            android:textColor="#777777"
+            android:textColor="#6F6B85"
             android:textSize="14sp"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="24dp" />
@@ -39,7 +39,7 @@
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:background="#EAF0FC"
+                android:background="#F1ECFE"
                 android:layout_marginEnd="8dp"
                 android:padding="8dp">
 
@@ -47,7 +47,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Total Subjects"
-                    android:textColor="#17365D"
+                    android:textColor="#1D1160"
                     android:textSize="14sp" />
 
                 <TextView
@@ -55,7 +55,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textColor="#17365D"
+                    android:textColor="#1D1160"
                     android:textSize="28sp"
                     android:textStyle="bold" />
 
@@ -67,7 +67,7 @@
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:background="#E8F8F5"
+                android:background="#F1ECFE"
                 android:layout_marginStart="8dp"
                 android:padding="8dp">
 
@@ -75,7 +75,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Total Tasks"
-                    android:textColor="#17365D"
+                    android:textColor="#1D1160"
                     android:textSize="14sp" />
 
                 <TextView
@@ -83,7 +83,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textColor="#17365D"
+                    android:textColor="#1D1160"
                     android:textSize="28sp"
                     android:textStyle="bold" />
 
@@ -96,7 +96,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:background="#FFF6DF"
+            android:background="#FFF4CC"
             android:padding="24dp"
             android:layout_marginTop="16dp">
 
@@ -104,7 +104,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Study Time"
-                android:textColor="#17365D"
+                android:textColor="#1D1160"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -113,7 +113,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0 Hours 0 Minutes"
-                android:textColor="#17365D"
+                android:textColor="#1D1160"
                 android:textSize="28sp"
                 android:textStyle="bold"
                 android:layout_marginTop="8dp" />
@@ -124,7 +124,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Overview"
-            android:textColor="#17365D"
+            android:textColor="#1D1160"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginTop="28dp" />
@@ -134,7 +134,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Keep studying to build your statistics!"
-            android:textColor="#555555"
+            android:textColor="#6F6B85"
             android:textSize="16sp"
             android:padding="16dp"
             android:background="#FFFFFF"

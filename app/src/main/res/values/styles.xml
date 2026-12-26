@@ -4,6 +4,6 @@
     <style name="MenuItem"></style>
 
     <style name="NavTheme" parent="ThemeOverlay.Material3">
-        <item name="colorSecondaryContainer">#DCE6F8</item>
+        <item name="colorSecondaryContainer">#FFE58A</item>
     </style>
 </resources>

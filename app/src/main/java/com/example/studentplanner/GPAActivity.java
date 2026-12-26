@@ -180,10 +180,10 @@ public class GPAActivity extends AppCompatActivity {
                         name + "  |  " + hours + " Hours  |  " + grade
                 );
 
-                courseView.setTextColor(0xFF17365D);
+                courseView.setTextColor(0xFF1D1160);
                 courseView.setTextSize(16);
                 courseView.setPadding(16, 16, 16, 16);
-                courseView.setBackgroundColor(0xFFEAF0FC);
+                courseView.setBackgroundColor(0xFFF1ECFE);
 
                 LinearLayout.LayoutParams params =
                         new LinearLayout.LayoutParams(

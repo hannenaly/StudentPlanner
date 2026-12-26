@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
+    android:background="#F4F3F8"
     android:fitsSystemWindows="true"
     android:gravity="center"
     android:orientation="vertical"
@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Focus Mode"
-        android:textColor="#17365D"
+        android:textColor="#1D1160"
         android:textSize="26sp"
         android:textStyle="bold" />
 
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:text="00:00:00"
-        android:textColor="#17365D"
+        android:textColor="#1D1160"
         android:textSize="56sp"
         android:textStyle="bold" />
 
@@ -33,7 +33,7 @@
         android:layout_marginTop="16dp"
         android:gravity="center"
         android:text="Place the phone face down to start."
-        android:textColor="#64748B"
+        android:textColor="#6F6B85"
         android:textSize="16sp" />
 
     <Button
@@ -41,7 +41,7 @@
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="32dp"
-        android:backgroundTint="#2457A6"
+        android:backgroundTint="#73CEF5"
         android:text="New Session"
         android:textAllCaps="false"
         android:textColor="#FFFFFF" />

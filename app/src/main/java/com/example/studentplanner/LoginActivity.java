@@ -55,20 +55,20 @@ public class LoginActivity extends AppCompatActivity {
         logo.setImageResource(R.drawable.cccc);
         root.addView(logo, new LinearLayout.LayoutParams(dp(120), dp(120)));
 
-        root.addView(text("Student Planner", 26, "#243B64", true), spaced(10));
-        root.addView(text("Plan • Study • Achieve", 14, "#667085", false), spaced(4));
+        root.addView(text("Student Planner", 26, "#1D1160", true), spaced(10));
+        root.addView(text("Plan • Study • Achieve", 14, "#6F6B85", false), spaced(4));
 
         // White card that holds the form
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(20), dp(22), dp(20), dp(14));
-        card.setBackground(rounded("#FFFFFF", "#EAF0FC", 22));
+        card.setBackground(rounded("#FFFFFF", "#F1ECFE", 22));
         card.setElevation(dp(4));
         root.addView(card, spaced(26));
 
-        card.addView(text("Welcome!", 20, "#17365D", true), spaced(0));
+        card.addView(text("Welcome!", 20, "#1D1160", true), spaced(0));
         card.addView(text("Log in to keep your study plan safe.",
-                13, "#667085", false), spaced(4));
+                13, "#6F6B85", false), spaced(4));
 
         etEmail = field("Email", InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
@@ -78,15 +78,15 @@ public class LoginActivity extends AppCompatActivity {
                 | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         card.addView(etPassword, spaced(12));
 
-        btnLogin = button("Log in", "#17365D", "#FFFFFF");
+        btnLogin = button("Log in", "#1D1160", "#FFFFFF");
         btnLogin.setOnClickListener(v -> submit(false));
         card.addView(btnLogin, spaced(20));
 
-        btnRegister = button("Create account", "#EAF0FC", "#17365D");
+        btnRegister = button("Create account", "#F1ECFE", "#1D1160");
         btnRegister.setOnClickListener(v -> submit(true));
         card.addView(btnRegister, spaced(6));
 
-        TextView forgot = text("Forgot password?", 14, "#2457A6", true);
+        TextView forgot = text("Forgot password?", 14, "#73CEF5", true);
         forgot.setPadding(0, dp(14), 0, dp(10));
         forgot.setOnClickListener(v -> resetPassword());
         card.addView(forgot, spaced(4));
@@ -94,7 +94,7 @@ public class LoginActivity extends AppCompatActivity {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.setFitsSystemWindows(true);
-        scroll.setBackgroundColor(Color.parseColor("#F7F8FC"));
+        scroll.setBackgroundColor(Color.parseColor("#F4F3F8"));
         scroll.addView(root);
         setContentView(scroll);
     }
@@ -114,9 +114,9 @@ public class LoginActivity extends AppCompatActivity {
         view.setHint(hint);
         view.setInputType(inputType);
         view.setTextSize(15);
-        view.setTextColor(Color.parseColor("#17365D"));
-        view.setHintTextColor(Color.parseColor("#667085"));
-        view.setBackground(rounded("#F3F6FC", "#B8C8E0", 14));
+        view.setTextColor(Color.parseColor("#1D1160"));
+        view.setHintTextColor(Color.parseColor("#6F6B85"));
+        view.setBackground(rounded("#F4F3F8", "#CFC9E6", 14));
         view.setPadding(dp(16), dp(15), dp(16), dp(15));
         return view;
     }

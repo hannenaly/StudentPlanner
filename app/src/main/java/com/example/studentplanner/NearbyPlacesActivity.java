@@ -93,10 +93,10 @@ public class NearbyPlacesActivity extends AppCompatActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setFitsSystemWindows(true);
-        root.setBackgroundColor(Color.parseColor("#F7F8FC"));
+        root.setBackgroundColor(Color.parseColor("#F4F3F8"));
         root.setPadding(dp(16), dp(12), dp(16), 0);
 
-        root.addView(text("Nearby Study Places", 22, "#17365D", true));
+        root.addView(text("Nearby Study Places", 22, "#1D1160", true));
 
         LinearLayout buttons = new LinearLayout(this);
         buttons.addView(button("📚 Libraries", "library"), weighted());
@@ -110,9 +110,9 @@ public class NearbyPlacesActivity extends AppCompatActivity {
         root.addView(map, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.2f));
 
-        root.addView(text("© OpenStreetMap contributors", 10, "#667085", false));
+        root.addView(text("© OpenStreetMap contributors", 10, "#6F6B85", false));
 
-        tvStatus = text("", 14, "#667085", false);
+        tvStatus = text("", 14, "#6F6B85", false);
         tvStatus.setPadding(0, dp(6), 0, dp(6));
         root.addView(tvStatus);
 
@@ -292,11 +292,11 @@ public class NearbyPlacesActivity extends AppCompatActivity {
                     ? Math.round(place.distance) + " m"
                     : String.format(Locale.US, "%.1f km", place.distance / 1000);
 
-            TextView row = text(place.name + "\n📍 " + distance, 15, "#17365D", false);
+            TextView row = text(place.name + "\n📍 " + distance, 15, "#1D1160", false);
             row.setPadding(dp(14), dp(12), dp(14), dp(12));
 
             GradientDrawable background = new GradientDrawable();
-            background.setColor(Color.parseColor("#EAF0FC"));
+            background.setColor(Color.parseColor("#F1ECFE"));
             background.setCornerRadius(dp(14));
             row.setBackground(background);
 
@@ -345,7 +345,7 @@ public class NearbyPlacesActivity extends AppCompatActivity {
         view.setText(label);
         view.setAllCaps(false);
         view.setTextColor(Color.WHITE);
-        view.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#17365D")));
+        view.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#1D1160")));
         view.setOnClickListener(v -> findPlaces(type));
         return view;
     }

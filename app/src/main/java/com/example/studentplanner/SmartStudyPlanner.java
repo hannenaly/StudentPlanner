@@ -117,9 +117,9 @@ public class SmartStudyPlanner extends AppCompatActivity {
 
             GradientDrawable bg = new GradientDrawable();
             bg.setColor(Color.parseColor(
-                    i % 2 == 0 ? "#F3F7FF" : "#F7FAFF"));
+                    i % 2 == 0 ? "#F1ECFE" : "#F7FAFF"));
             bg.setCornerRadius(dp(14));
-            bg.setStroke(dp(1), Color.parseColor("#DCE6F5"));
+            bg.setStroke(dp(1), Color.parseColor("#E7E4F0"));
             card.setBackground(bg);
 
             LinearLayout.LayoutParams cardParams =
@@ -130,12 +130,12 @@ public class SmartStudyPlanner extends AppCompatActivity {
             cardParams.bottomMargin = dp(9);
             card.setLayoutParams(cardParams);
 
-            TextView title = makeText("📆  " + days[i], 16, "#172554", true);
+            TextView title = makeText("📆  " + days[i], 16, "#1D1160", true);
             card.addView(title);
 
             CheckBox dayOff = new CheckBox(this);
             dayOff.setText("Day Off");
-            dayOff.setTextColor(Color.parseColor("#64748B"));
+            dayOff.setTextColor(Color.parseColor("#6F6B85"));
             dayOff.setTextSize(13);
             dayOffChecks[i] = dayOff;
             card.addView(dayOff);
@@ -144,8 +144,8 @@ public class SmartStudyPlanner extends AppCompatActivity {
             times.setOrientation(LinearLayout.HORIZONTAL);
             times.setGravity(Gravity.CENTER_VERTICAL);
 
-            Button start = makeSmallButton("Start: 05:00 PM", "#2457A6");
-            Button end = makeSmallButton("End: 09:00 PM", "#2457A6");
+            Button start = makeSmallButton("Start: 05:00 PM", "#73CEF5");
+            Button end = makeSmallButton("End: 09:00 PM", "#73CEF5");
 
             startButtons[i] = start;
             endButtons[i] = end;
@@ -308,7 +308,7 @@ public class SmartStudyPlanner extends AppCompatActivity {
             if (events.length() == 0) {
                 TextView empty = makeText(
                         "No fixed events added yet.",
-                        13, "#94A3B8", false);
+                        13, "#9D99AE", false);
 
                 empty.setPadding(4, 8, 4, 8);
                 eventsContainer.addView(empty);
@@ -329,7 +329,7 @@ public class SmartStudyPlanner extends AppCompatActivity {
                 row.setPadding(12, 10, 8, 10);
 
                 GradientDrawable bg = new GradientDrawable();
-                bg.setColor(Color.parseColor("#EAF7F4"));
+                bg.setColor(Color.parseColor("#F1ECFE"));
                 bg.setCornerRadius(dp(12));
                 row.setBackground(bg);
 
@@ -337,7 +337,7 @@ public class SmartStudyPlanner extends AppCompatActivity {
                 info.setOrientation(LinearLayout.VERTICAL);
 
                 TextView title = makeText(
-                        "📍 " + name, 14, "#145B50", true);
+                        "📍 " + name, 14, "#1F8A5F", true);
 
                 TextView details = makeText(
                         days[Math.max(0, Math.min(6, dayIndex))]
@@ -348,7 +348,7 @@ public class SmartStudyPlanner extends AppCompatActivity {
                 info.addView(title);
                 info.addView(details);
 
-                Button delete = makeSmallButton("Delete", "#B45353");
+                Button delete = makeSmallButton("Delete", "#D64550");
                 delete.setTextSize(11);
                 delete.setMinWidth(dp(72));
 
