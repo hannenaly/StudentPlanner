@@ -35,8 +35,6 @@ public class MenuActivity extends AppCompatActivity {
         findViewById(R.id.navAbout).setOnClickListener(v ->
                 Toast.makeText(this, "Student Planner App", Toast.LENGTH_SHORT).show());
 
-        findViewById(R.id.navNotes).setOnClickListener(v ->
-                Toast.makeText(this, "Coming soon", Toast.LENGTH_SHORT).show());
 
         findViewById(R.id.navSettings).setOnClickListener(v ->
                 Toast.makeText(this, "Coming soon", Toast.LENGTH_SHORT).show());
@@ -56,7 +54,7 @@ public class MenuActivity extends AppCompatActivity {
         style(R.id.navStatistics, "Track your progress");
         style(R.id.navNearbyPlaces, "Places to study");
         style(R.id.navBluetooth, "Connect devices");
-        style(R.id.navNotes, "Write it down");
+
         style(R.id.navAbout, "App information");
         style(R.id.navSettings, "App preferences");
 
@@ -70,7 +68,7 @@ public class MenuActivity extends AppCompatActivity {
         tint(R.id.navStatistics, "#F1ECFE");
         tint(R.id.navNearbyPlaces, "#E8F5EC");
         tint(R.id.navBluetooth, "#E8EFFF");
-        tint(R.id.navNotes, "#FCE8ED");
+
         tint(R.id.navAbout, "#F1ECFE");
         tint(R.id.navSettings, "#E8EFFF");
     }
