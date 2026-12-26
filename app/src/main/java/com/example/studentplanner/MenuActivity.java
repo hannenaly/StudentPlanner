@@ -46,40 +46,105 @@ public class MenuActivity extends AppCompatActivity {
         setupBottomNav();
     }
 
-    // نفس ألوان وأيقونات المنيو القديمة
     private void styleMenu() {
-        style(R.id.navSubjects, "📚", "#F1ECFE");
-        style(R.id.navTasks, "📋", "#F1ECFE");
-        style(R.id.navExams, "📝", "#FCE8ED");
-        style(R.id.navSmartStudyPlanner, "📅", "#F1ECFE");
-        style(R.id.navGPA, "🎓", "#F1ECFE");
-        style(R.id.navTimer, "⏱️", "#FFF4CC");
-        style(R.id.navStatistics, "📈", "#F1ECFE");
-        style(R.id.navNearbyPlaces, "📍", "#F1ECFE");
-        style(R.id.navBluetooth, "ᛒ", "#F1ECFE");
-        style(R.id.navNotes, "📝", "#F1ECFE");
-        style(R.id.navAbout, "ℹ️", "#F1ECFE");
-        style(R.id.navSettings, "⚙️", "#E7E4F0");
+        style(R.id.navSubjects, "Courses and files");
+        style(R.id.navTasks, "Your to-do list");
+        style(R.id.navExams, "Dates and reminders");
+        style(R.id.navSmartStudyPlanner, "Build your weekly plan");
+        style(R.id.navGPA, "Calculate your grades");
+        style(R.id.navTimer, "Focus mode");
+        style(R.id.navStatistics, "Track your progress");
+        style(R.id.navNearbyPlaces, "Places to study");
+        style(R.id.navBluetooth, "Connect devices");
+        style(R.id.navNotes, "Write it down");
+        style(R.id.navAbout, "App information");
+        style(R.id.navSettings, "App preferences");
+
+        // ألوان خفيفة للكروت
+        tint(R.id.navSubjects, "#F1ECFE");          // بنفسجي
+        tint(R.id.navTasks, "#E8EFFF");             // أزرق
+        tint(R.id.navExams, "#FCE8ED");             // بمبي
+        tint(R.id.navSmartStudyPlanner, "#FFF4CC"); // أصفر
+        tint(R.id.navGPA, "#E8F5EC");               // أخضر
+        tint(R.id.navTimer, "#FFF4CC");
+        tint(R.id.navStatistics, "#F1ECFE");
+        tint(R.id.navNearbyPlaces, "#E8F5EC");
+        tint(R.id.navBluetooth, "#E8EFFF");
+        tint(R.id.navNotes, "#FCE8ED");
+        tint(R.id.navAbout, "#F1ECFE");
+        tint(R.id.navSettings, "#E8EFFF");
     }
 
-    private void style(int viewId, String emoji, String hex) {
+    private void tint(int viewId, String color) {
         MaterialButton button = findViewById(viewId);
+        button.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(color)));
+    }
+
+    private void style(int viewId, String subtitle) {
+        MaterialButton button = findViewById(viewId);
+
+        android.graphics.drawable.Drawable icon = button.getIcon().mutate();
+        icon.setTint(Color.parseColor("#1D1160"));
         button.setIcon(null);
 
-        // حجم الأيقونة بالنسبة للكلام
-        SpannableString text =
-                new SpannableString(emoji + "   " + button.getText());
-        text.setSpan(new RelativeSizeSpan(1.6f), 0, emoji.length(),
+        // الأيقونة جوه مربع بنفسجي فاتح
+        android.graphics.drawable.LayerDrawable left =
+                new android.graphics.drawable.LayerDrawable(
+                        new android.graphics.drawable.Drawable[]{
+                                box("#F1ECFE", 16), icon});
+        left.setLayerInset(1, dp(12), dp(12), dp(12), dp(12));
+        left.setBounds(0, 0, dp(50), dp(50));
+
+        // مربع السهم البنفسجي
+        android.graphics.Path path = new android.graphics.Path();
+        path.moveTo(10, 18);
+        path.lineTo(26, 18);
+        path.moveTo(20, 12);
+        path.lineTo(26, 18);
+        path.lineTo(20, 24);
+        android.graphics.drawable.ShapeDrawable arrow =
+                new android.graphics.drawable.ShapeDrawable(
+                        new android.graphics.drawable.shapes.PathShape(path, 36, 36));
+        arrow.getPaint().setColor(Color.WHITE);
+        arrow.getPaint().setAntiAlias(true);
+        arrow.getPaint().setStyle(android.graphics.Paint.Style.STROKE);
+        arrow.getPaint().setStrokeWidth(2.4f);
+
+        android.graphics.drawable.LayerDrawable right =
+                new android.graphics.drawable.LayerDrawable(
+                        new android.graphics.drawable.Drawable[]{
+                                box("#7C3EF5", 11), arrow});
+        right.setBounds(0, 0, dp(36), dp(36));
+
+        String title = button.getText().toString();
+        SpannableString text = new SpannableString(title + "\n" + subtitle);
+        text.setSpan(new RelativeSizeSpan(0.8f), title.length(), text.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new android.text.style.ForegroundColorSpan(
+                        Color.parseColor("#9D99AE")),
+                title.length(), text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         button.setText(text);
+        button.setTextColor(Color.parseColor("#2B2647"));
+        button.setTextSize(16);
 
-        button.setBackgroundTintList(
-                ColorStateList.valueOf(Color.parseColor(hex)));
+        button.setCompoundDrawablesRelative(left, null, right, null);
+        button.setCompoundDrawablePadding(dp(16));
+        button.setPaddingRelative(dp(16), 0, dp(16), 0);
+        button.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
+        button.setCornerRadius(dp(22));
+        button.getLayoutParams().height = dp(96);
+    }
 
-        // تخانة الكارت وحجم الكلام
-        button.getLayoutParams().height =
-                (int) (100 * getResources().getDisplayMetrics().density);
-        button.setTextSize(18);
+    private android.graphics.drawable.GradientDrawable box(String color, int radius) {
+        android.graphics.drawable.GradientDrawable shape =
+                new android.graphics.drawable.GradientDrawable();
+        shape.setColor(Color.parseColor(color));
+        shape.setCornerRadius(dp(radius));
+        return shape;
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 
     private void setupBottomNav() {
