@@ -9,6 +9,9 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -31,6 +34,10 @@ public class StudyScheduleActivity extends AppCompatActivity {
     private Button btnBackToPlanner;
     private SharedPreferences preferences;
     private JSONArray schedule;
+    private LinearLayout dayStrip;
+    private HorizontalScrollView dayScroll;
+    private TextView tvMonth;
+    private String selectedDate;
 
     private final String[] days = {
             "Saturday", "Sunday", "Monday", "Tuesday",
@@ -47,6 +54,15 @@ public class StudyScheduleActivity extends AppCompatActivity {
         tvCompletedSessions = findViewById(R.id.tvCompletedSessions);
         tvRemainingHours = findViewById(R.id.tvRemainingHours);
         btnBackToPlanner = findViewById(R.id.btnBackToPlanner);
+
+        dayStrip = findViewById(R.id.dayStrip);
+        dayScroll = findViewById(R.id.dayScroll);
+        tvMonth = findViewById(R.id.tvMonth);
+        findViewById(R.id.btnAddPlan).setOnClickListener(v -> finish());
+        tvMonth.setOnClickListener(v -> {
+            selectedDate = dateKey(Calendar.getInstance());
+            displaySchedule();
+        });
 
         preferences = getSharedPreferences("SmartPlanner", MODE_PRIVATE);
         btnBackToPlanner.setOnClickListener(v -> finish());
@@ -76,130 +92,288 @@ public class StudyScheduleActivity extends AppCompatActivity {
         int completed = 0;
         int pendingMinutes = 0;
 
-        if (schedule.length() == 0) {
-            TextView empty = createText(
-                    "No study sessions found.\nGenerate your plan first.",
-                    16, "#6F6B85");
-            empty.setGravity(Gravity.CENTER);
-            empty.setPadding(20, 40, 20, 40);
-            scheduleContainer.addView(empty);
-        }
-
-        String currentDate = "";
         for (int i = 0; i < schedule.length(); i++) {
             JSONObject session = schedule.optJSONObject(i);
             if (session == null) continue;
-
-            String date = session.optString("date", "");
-            String name = session.optString("name", "Study Session");
-            String type = session.optString("type", "Task");
-            String start = session.optString("start", "");
-            String end = session.optString("end", "");
             String status = session.optString("status", "PENDING");
             int duration = session.optInt("duration", 0);
-
             totalMinutes += duration;
             if (status.equals("DONE")) completed++;
             else if (!status.equals("MISSED")) pendingMinutes += duration;
-
-            if (!date.equals(currentDate)) {
-                currentDate = date;
-                TextView dayTitle = createText(formatDate(date), 18, "#1D1160");
-                dayTitle.setTypeface(null, Typeface.BOLD);
-                dayTitle.setPadding(2, 18, 0, 9);
-                scheduleContainer.addView(dayTitle);
-            }
-
-            addSessionCard(i, name, type, date, start, end, duration, status);
         }
 
+        if (selectedDate == null) selectedDate = firstDateToShow();
+        showDayStrip();
+        showTimeline();
+
         tvTotalStudyHours.setText(String.format(Locale.getDefault(),
-                "%.1f hrs", totalMinutes / 60.0));
-        tvCompletedSessions.setText(String.valueOf(completed));
+                "%.1f hrs planned", totalMinutes / 60.0));
+        tvCompletedSessions.setText(completed + " completed");
         tvRemainingHours.setText(buildRemainingText(pendingMinutes));
     }
 
-    private void addSessionCard(int position, String name, String type,
-                                String date, String start, String end,
-                                int duration, String status) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(15), dp(14), dp(15), dp(13));
+    /** Today if it has sessions, otherwise the next day that has one. */
+    private String firstDateToShow() {
+        String today = dateKey(Calendar.getInstance());
+        String next = null;
+        for (int i = 0; i < schedule.length(); i++) {
+            JSONObject session = schedule.optJSONObject(i);
+            if (session == null) continue;
+            String date = session.optString("date", "");
+            if (date.compareTo(today) >= 0 && (next == null || date.compareTo(next) < 0)) {
+                next = date;
+            }
+        }
+        return next != null ? next : today;
+    }
 
-        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        cardParams.bottomMargin = dp(10);
-        card.setLayoutParams(cardParams);
+    private void showDayStrip() {
+        dayStrip.removeAllViews();
 
-        int bgColor;
-        if (status.equals("DONE")) bgColor = Color.parseColor("#E8F5EC");
-        else if (status.equals("PENDING_RESCHEDULE")) bgColor = Color.parseColor("#FFF4CC");
-        else if (status.equals("MISSED")) bgColor = Color.parseColor("#FCE8E8");
-        else if (type.equalsIgnoreCase("Exam")) bgColor = Color.parseColor("#E8F6F0");
-        else bgColor = Color.parseColor("#F1ECFE");
+        Calendar day = Calendar.getInstance();
+        clearTime(day);
+        Calendar last = (Calendar) day.clone();
+        last.add(Calendar.DAY_OF_YEAR, 6);
 
-        GradientDrawable background = new GradientDrawable();
-        background.setColor(bgColor);
-        background.setCornerRadius(dp(18));
-        background.setStroke(dp(1), Color.parseColor("#E7E4F0"));
-        card.setBackground(background);
-        card.setElevation(dp(2));
-
-        TextView title = createText(
-                (type.equalsIgnoreCase("Exam") ? "🎓  " : "📝  ") + name,
-                16, "#1D1160");
-        title.setTypeface(null, Typeface.BOLD);
-        card.addView(title);
-
-        TextView typeText = createText(
-                type.equalsIgnoreCase("Exam") ? "Exam preparation" : "Task",
-                12, type.equalsIgnoreCase("Exam") ? "#1F8A5F" : "#73CEF5");
-        typeText.setPadding(0, dp(4), 0, dp(4));
-        card.addView(typeText);
-
-        TextView time = createText("🕒  " + start + " - " + end, 14, "#2B2647");
-        card.addView(time);
-
-        TextView durationText = createText(
-                String.format(Locale.getDefault(), "⏳  %.1f hours", duration / 60.0),
-                13, "#6F6B85");
-        durationText.setPadding(0, dp(5), 0, dp(8));
-        card.addView(durationText);
-
-        if (status.equals("DONE")) {
-            TextView done = createText("✓  Completed", 14, "#1F8A5F");
-            done.setTypeface(null, Typeface.BOLD);
-            card.addView(done);
-        } else if (status.equals("MISSED")) {
-            TextView missed = createText("✕  Marked as missed", 14, "#D64550");
-            missed.setTypeface(null, Typeface.BOLD);
-            card.addView(missed);
-        } else {
-            LinearLayout buttons = new LinearLayout(this);
-            buttons.setOrientation(LinearLayout.HORIZONTAL);
-
-            Button doneButton = makeButton("✓  Done", "#1F8A5F");
-            Button moveButton = makeButton(
-                    status.equals("PENDING_RESCHEDULE") ? "Find New Time" : "↻  Reschedule",
-                    "#73CEF5");
-
-            LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
-                    0, dp(45), 1);
-            buttonParams.setMargins(dp(3), dp(7), dp(3), 0);
-            buttons.addView(doneButton, buttonParams);
-
-            LinearLayout.LayoutParams moveParams = new LinearLayout.LayoutParams(
-                    0, dp(45), 1);
-            moveParams.setMargins(dp(3), dp(7), dp(3), 0);
-            buttons.addView(moveButton, moveParams);
-            card.addView(buttons);
-
-            doneButton.setOnClickListener(v -> markAsDone(position));
-            moveButton.setOnClickListener(v -> askToReschedule(position));
+        for (int i = 0; i < schedule.length(); i++) {
+            JSONObject session = schedule.optJSONObject(i);
+            if (session == null) continue;
+            Calendar date = parseDate(session.optString("date", ""));
+            if (date == null) continue;
+            if (date.before(day)) day = (Calendar) date.clone();
+            if (date.after(last)) last = (Calendar) date.clone();
         }
 
-        scheduleContainer.addView(card);
+        View selectedView = null;
+        while (!day.after(last)) {
+            String key = dateKey(day);
+            boolean selected = key.equals(selectedDate);
+            int count = sessionsOn(key).size();
+
+            LinearLayout pill = new LinearLayout(this);
+            pill.setOrientation(LinearLayout.VERTICAL);
+            pill.setGravity(Gravity.CENTER);
+            pill.setBackground(rounded(selected ? "#1D1160" : "#FFFFFF", 30));
+
+            pill.addView(createText(new SimpleDateFormat("EEE", Locale.US).format(day.getTime()),
+                    12, selected ? "#DCD6F5" : "#9D99AE"));
+            TextView number = createText(String.valueOf(day.get(Calendar.DAY_OF_MONTH)),
+                    21, selected ? "#FFFFFF" : "#2B2647");
+            number.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            pill.addView(number);
+            pill.addView(createText(count + (count == 1 ? " task" : " tasks"),
+                    11, selected ? "#FFC815" : "#9D99AE"));
+
+            pill.setOnClickListener(v -> {
+                selectedDate = key;
+                displaySchedule();
+            });
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(56), dp(88));
+            params.setMarginEnd(dp(7));
+            dayStrip.addView(pill, params);
+            if (selected) {
+                selectedView = pill;
+                tvMonth.setText(new SimpleDateFormat("MMM yyyy", Locale.US).format(day.getTime()));
+            }
+            day.add(Calendar.DAY_OF_YEAR, 1);
+        }
+
+        View target = selectedView;
+        if (target != null) {
+            dayScroll.post(() -> dayScroll.scrollTo(Math.max(0, target.getLeft() - dp(120)), 0));
+        }
+    }
+
+    private ArrayList<Integer> sessionsOn(String date) {
+        ArrayList<Integer> positions = new ArrayList<>();
+        for (int i = 0; i < schedule.length(); i++) {
+            JSONObject session = schedule.optJSONObject(i);
+            if (session != null && date.equals(session.optString("date"))) positions.add(i);
+        }
+        Collections.sort(positions, (a, b) -> Integer.compare(
+                parseTime(schedule.optJSONObject(a).optString("start")),
+                parseTime(schedule.optJSONObject(b).optString("start"))));
+        return positions;
+    }
+
+    /** Session cards and free time of the selected day, ordered by start time. */
+    private void showTimeline() {
+        ArrayList<int[]> rows = new ArrayList<>(); // {start minute, position or -1}
+        for (int position : sessionsOn(selectedDate)) {
+            rows.add(new int[]{parseTime(schedule.optJSONObject(position).optString("start")),
+                    position});
+        }
+
+        if (rows.isEmpty()) {
+            TextView empty = createText(schedule.length() == 0
+                            ? "No study sessions yet.\nGenerate your plan first."
+                            : "No study sessions on this day.",
+                    15, "#6F6B85");
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(20), dp(36), dp(20), dp(36));
+            scheduleContainer.addView(empty);
+            return;
+        }
+
+        for (int[] gap : openSlots(selectedDate)) rows.add(new int[]{gap[0], -1});
+        Collections.sort(rows, (a, b) -> Integer.compare(a[0], b[0]));
+
+        for (int[] row : rows) {
+            if (row[1] < 0) addOpenSlot(row[0]);
+            else addSessionCard(row[1]);
+        }
+    }
+
+    private ArrayList<int[]> openSlots(String date) {
+        ArrayList<int[]> open = new ArrayList<>();
+        Calendar day = parseDate(date);
+        Calendar today = Calendar.getInstance();
+        clearTime(today);
+        if (day == null || day.before(today)) return open;
+
+        int dayIndex = (day.get(Calendar.DAY_OF_WEEK) + 5) % 7;
+        if (preferences.getBoolean("off_" + dayIndex, false)) return open;
+        int start = preferences.getInt("start_" + dayIndex, 17 * 60);
+        int end = preferences.getInt("end_" + dayIndex, 21 * 60);
+        if (sameDay(day, today)) {
+            Calendar now = Calendar.getInstance();
+            start = Math.max(start,
+                    now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE));
+        }
+        if (start >= end) return open;
+
+        // -1: keep every session busy, then drop gaps used by finished or missed ones
+        for (int[] gap : getFreeIntervals(dayIndex, start, end, date, -1)) {
+            boolean used = false;
+            for (int position : sessionsOn(date)) {
+                JSONObject s = schedule.optJSONObject(position);
+                if (parseTime(s.optString("start")) < gap[1]
+                        && parseTime(s.optString("end")) > gap[0]) used = true;
+            }
+            if (!used && gap[1] - gap[0] >= 30) open.add(gap);
+        }
+        return open;
+    }
+
+    private LinearLayout addTimeRow(int minutes, boolean faded) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+
+        String[] time = formatTime(minutes).split(" ");
+        LinearLayout timeColumn = new LinearLayout(this);
+        timeColumn.setOrientation(LinearLayout.VERTICAL);
+        timeColumn.setPadding(0, dp(12), 0, 0);
+        TextView hour = createText(time[0], 16, faded ? "#9D99AE" : "#2B2647");
+        hour.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        timeColumn.addView(hour);
+        timeColumn.addView(createText(time[1], 12, "#9D99AE"));
+        row.addView(timeColumn, new LinearLayout.LayoutParams(dp(62),
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = dp(12);
+        scheduleContainer.addView(row, params);
+        return row;
+    }
+
+    private void addOpenSlot(int start) {
+        LinearLayout row = addTimeRow(start, true);
+        TextView slot = createText("+   Open slot, free to study", 14, "#6F6B85");
+        slot.setGravity(Gravity.CENTER_VERTICAL);
+        slot.setPadding(dp(18), 0, dp(12), 0);
+        GradientDrawable dashed = rounded("#00000000", 22);
+        dashed.setStroke(dp(1), Color.parseColor("#CFC9E6"), dp(5), dp(4));
+        slot.setBackground(dashed);
+        row.addView(slot, new LinearLayout.LayoutParams(0, dp(58), 1));
+    }
+
+    private void addSessionCard(int position) {
+        JSONObject session = schedule.optJSONObject(position);
+        String name = session.optString("name", "Study Session");
+        boolean exam = session.optString("type", "Task").equalsIgnoreCase("Exam");
+        String status = session.optString("status", "PENDING");
+        int duration = session.optInt("duration", 0);
+
+        LinearLayout row = addTimeRow(parseTime(session.optString("start")), false);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(14), dp(14), dp(14), dp(12));
+        card.setBackground(rounded("#FFFFFF", 22));
+        row.addView(card, new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(exam ? R.drawable.ic_schedule_exam : R.drawable.ic_schedule_task);
+        icon.setPadding(dp(12), dp(12), dp(12), dp(12));
+        icon.setBackground(rounded(exam ? "#FFF4CC" : "#F1ECFE", 24));
+        top.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
+
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setPadding(dp(12), 0, 0, 0);
+        TextView title = createText(name, 16, "#2B2647");
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        texts.addView(title);
+        texts.addView(createText((exam ? "Exam prep" : "Task") + " · "
+                + String.format(Locale.getDefault(), "%.1f hrs", duration / 60.0)
+                + " · until " + session.optString("end"), 12, "#9D99AE"));
+        top.addView(texts, new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        card.addView(top);
+
+        LinearLayout bottom = new LinearLayout(this);
+        bottom.setOrientation(LinearLayout.VERTICAL);
+        bottom.setPadding(0, dp(10), 0, 0);
+
+        TextView badge;
+        if (status.equals("DONE")) badge = chip("Completed", "#1D1160", "#FFFFFF");
+        else if (status.equals("MISSED")) badge = chip("Missed", "#D64550", "#FFFFFF");
+        else if (status.equals("PENDING_RESCHEDULE")) badge = chip("Needs new time", "#FFC815", "#1D1160");
+        else badge = chip("●  Scheduled", "#F4F3F8", "#2B2647");
+        bottom.addView(badge, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(30)));
+
+        if (!status.equals("DONE") && !status.equals("MISSED")) {
+            LinearLayout actions = new LinearLayout(this);
+            actions.setGravity(Gravity.END);
+            TextView done = chip("✓ Done", "#F1ECFE", "#1D1160");
+            TextView move = chip(status.equals("PENDING_RESCHEDULE")
+                    ? "Find new time" : "↻ Reschedule", "#F1ECFE", "#7C3EF5");
+            done.setOnClickListener(v -> markAsDone(position));
+            move.setOnClickListener(v -> askToReschedule(position));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, dp(36));
+            params.setMarginStart(dp(8));
+            actions.addView(done, params);
+            actions.addView(move, params);
+            LinearLayout.LayoutParams actionParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            actionParams.topMargin = dp(8);
+            bottom.addView(actions, actionParams);
+        }
+        card.addView(bottom);
+    }
+
+    private TextView chip(String value, String fill, String textColor) {
+        TextView chip = createText(value, 12, textColor);
+        chip.setGravity(Gravity.CENTER);
+        chip.setPadding(dp(13), 0, dp(13), 0);
+        chip.setBackground(rounded(fill, 20));
+        return chip;
+    }
+
+    private GradientDrawable rounded(String color, int radius) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(Color.parseColor(color));
+        shape.setCornerRadius(dp(radius));
+        return shape;
     }
 
     private void markAsDone(int position) {
@@ -363,6 +537,7 @@ public class StudyScheduleActivity extends AppCompatActivity {
             session.put("end", slot.endText);
             session.put("status", "PENDING");
             session.put("rescheduled", true);
+            selectedDate = slot.date;
             saveSchedule();
             sortSchedule();
             displaySchedule();
@@ -536,17 +711,6 @@ public class StudyScheduleActivity extends AppCompatActivity {
         text.setTextSize(size);
         text.setTextColor(Color.parseColor(color));
         return text;
-    }
-
-    private Button makeButton(String value, String color) {
-        Button button = new Button(this);
-        button.setText(value);
-        button.setAllCaps(false);
-        button.setTextSize(12);
-        button.setTextColor(Color.WHITE);
-        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                Color.parseColor(color)));
-        return button;
     }
 
     private int dp(int value) {
