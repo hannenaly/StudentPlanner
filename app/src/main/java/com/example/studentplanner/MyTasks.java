@@ -602,9 +602,9 @@ public class MyTasks extends AppCompatActivity {
 
         String detailsText =
                 "📚 " + subject + "\n"
-                        + "📌 " + taskType + "  |  Quantity: " + count + "\n"
-                        + "📅 Deadline: " + date + "\n"
-                        + "⭐ Priority: " + cleanPriority(priority);
+                        + taskType + "  |  Quantity: " + count + "\n"
+                        + "Deadline: " + date + "\n"
+                        + "Priority: " + cleanPriority(priority);
 
         if (fileName != null && !fileName.equals("No file attached")) {
             detailsText += "\n📎 " + fileName;
