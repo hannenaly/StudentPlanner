@@ -113,13 +113,11 @@ public class SmartStudyPlanner extends AppCompatActivity {
 
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.VERTICAL);
-            card.setPadding(14, 12, 14, 12);
+            card.setPadding(dp(14), dp(10), dp(14), dp(14));
 
             GradientDrawable bg = new GradientDrawable();
-            bg.setColor(Color.parseColor(
-                    i % 2 == 0 ? "#F1ECFE" : "#F7FAFF"));
-            bg.setCornerRadius(dp(14));
-            bg.setStroke(dp(1), Color.parseColor("#E7E4F0"));
+            bg.setColor(Color.parseColor("#F4F3F8"));
+            bg.setCornerRadius(dp(22));
             card.setBackground(bg);
 
             LinearLayout.LayoutParams cardParams =
@@ -130,22 +128,28 @@ public class SmartStudyPlanner extends AppCompatActivity {
             cardParams.bottomMargin = dp(9);
             card.setLayoutParams(cardParams);
 
-            TextView title = makeText("📆  " + days[i], 16, "#1D1160", true);
-            card.addView(title);
+            LinearLayout header = new LinearLayout(this);
+            header.setGravity(Gravity.CENTER_VERTICAL);
+            header.addView(makeText(days[i], 16, "#2B2647", true),
+                    new LinearLayout.LayoutParams(0,
+                            LinearLayout.LayoutParams.WRAP_CONTENT, 1));
 
             CheckBox dayOff = new CheckBox(this);
             dayOff.setText("Day Off");
             dayOff.setTextColor(Color.parseColor("#6F6B85"));
             dayOff.setTextSize(13);
+            dayOff.setButtonTintList(android.content.res.ColorStateList.valueOf(
+                    Color.parseColor("#1D1160")));
             dayOffChecks[i] = dayOff;
-            card.addView(dayOff);
+            header.addView(dayOff);
+            card.addView(header);
 
             LinearLayout times = new LinearLayout(this);
             times.setOrientation(LinearLayout.HORIZONTAL);
             times.setGravity(Gravity.CENTER_VERTICAL);
 
-            Button start = makeSmallButton("Start: 05:00 PM", "#73CEF5");
-            Button end = makeSmallButton("End: 09:00 PM", "#73CEF5");
+            Button start = makeSmallButton("Start: 05:00 PM", "#FFFFFF");
+            Button end = makeSmallButton("End: 09:00 PM", "#FFFFFF");
 
             startButtons[i] = start;
             endButtons[i] = end;
@@ -326,24 +330,24 @@ public class SmartStudyPlanner extends AppCompatActivity {
                 LinearLayout row = new LinearLayout(this);
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(12, 10, 8, 10);
+                row.setPadding(dp(16), dp(10), dp(10), dp(10));
 
                 GradientDrawable bg = new GradientDrawable();
-                bg.setColor(Color.parseColor("#F1ECFE"));
-                bg.setCornerRadius(dp(12));
+                bg.setColor(Color.parseColor("#F4F3F8"));
+                bg.setCornerRadius(dp(22));
                 row.setBackground(bg);
 
                 LinearLayout info = new LinearLayout(this);
                 info.setOrientation(LinearLayout.VERTICAL);
 
                 TextView title = makeText(
-                        "📍 " + name, 14, "#1F8A5F", true);
+                        name, 15, "#2B2647", true);
 
                 TextView details = makeText(
                         days[Math.max(0, Math.min(6, dayIndex))]
                                 + " • " + formatTime(start)
                                 + " - " + formatTime(end),
-                        12, "#52736E", false);
+                        12, "#6F6B85", false);
 
                 info.addView(title);
                 info.addView(details);
@@ -973,7 +977,8 @@ public class SmartStudyPlanner extends AppCompatActivity {
         button.setText(value);
         button.setAllCaps(false);
         button.setTextSize(12);
-        button.setTextColor(Color.WHITE);
+        button.setTextColor(Color.parseColor(
+                color.equals("#FFFFFF") ? "#1D1160" : "#FFFFFF"));
 
         button.setBackgroundTintList(
                 android.content.res.ColorStateList.valueOf(

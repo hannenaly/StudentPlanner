@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4F3F8"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,46 +13,20 @@
         android:padding="18dp">
 
         <!-- Header -->
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="18dp">
+            android:text="Smart Study"
+            android:textColor="#2B2647"
+            android:textSize="32sp" />
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Smart Study Planner"
-                    android:textColor="#1D1160"
-                    android:textSize="26sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Organize your study week easily"
-                    android:textColor="#6F6B85"
-                    android:textSize="14sp"
-                    android:layout_marginTop="5dp" />
-
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="55dp"
-                android:layout_height="55dp"
-                android:gravity="center"
-                android:text="🧠"
-                android:textSize="30sp"
-                android:background="#F1ECFE" />
-
-        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Organize your study week easily"
+            android:textColor="#6F6B85"
+            android:textSize="13sp" />
 
         <!-- Weekly Availability -->
         <LinearLayout
@@ -59,16 +34,15 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp"
-            android:background="#FFFFFF"
-            android:elevation="3dp"
+            android:background="@drawable/bg_schedule_pill"
             android:layout_marginBottom="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📅 Weekly Availability"
+                android:text="Weekly Availability"
                 android:textColor="#1D1160"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
@@ -94,15 +68,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp"
-            android:background="#FFFFFF"
-            android:elevation="3dp">
+            android:background="@drawable/bg_schedule_pill">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📌 Fixed Events"
+                android:text="Fixed Events"
                 android:textColor="#1D1160"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
@@ -120,16 +93,20 @@
                 android:layout_height="wrap_content"
                 android:hint="Event name"
                 android:singleLine="true"
-                android:padding="12dp"
-                android:textColor="#1D1160"
+                android:padding="14dp"
+                android:textColor="#2B2647"
                 android:textColorHint="#9D99AE"
-                android:backgroundTint="#73CEF5" />
+                android:background="@drawable/bg_schedule_pill"
+                android:backgroundTint="#F4F3F8" />
 
             <Spinner
                 android:id="@+id/eventDaySpinner"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_schedule_pill"
+                android:backgroundTint="#F4F3F8"
+                android:paddingStart="6dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -144,8 +121,8 @@
                     android:layout_weight="1"
                     android:text="Start: 09:00 AM"
                     android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:backgroundTint="#73CEF5" />
+                    android:textColor="#1D1160"
+                    android:backgroundTint="#F1ECFE" />
 
                 <Button
                     android:id="@+id/eventEndButton"
@@ -155,8 +132,8 @@
                     android:layout_marginStart="8dp"
                     android:text="End: 10:00 AM"
                     android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:backgroundTint="#73CEF5" />
+                    android:textColor="#1D1160"
+                    android:backgroundTint="#F1ECFE" />
 
             </LinearLayout>
 
@@ -168,7 +145,7 @@
                 android:text="Add Fixed Event"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#73CEF5" />
+                android:backgroundTint="#7C3EF5" />
 
             <LinearLayout
                 android:id="@+id/eventsContainer"
@@ -187,8 +164,8 @@
             android:layout_marginTop="16dp"
             android:text="Save Weekly Availability"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#73CEF5" />
+            android:textColor="#1D1160"
+            android:backgroundTint="#FFFFFF" />
 
         <!-- Generate Plan -->
         <Button
@@ -201,7 +178,7 @@
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#73CEF5" />
+            android:backgroundTint="#1D1160" />
 
         <TextView
             android:id="@+id/plannerResult"
@@ -209,7 +186,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:padding="16dp"
-            android:background="#F1ECFE"
+            android:background="@drawable/bg_schedule_pill"
             android:text="Your study plan information will appear here."
             android:textColor="#1D1160"
             android:textSize="14sp" />
