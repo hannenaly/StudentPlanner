@@ -144,29 +144,42 @@ public class MainActivity extends AppCompatActivity {
 
         JSONArray notes = loadNotes();
         float density = getResources().getDisplayMetrics().density;
-        int padding = (int) (14 * density);
+        int padding = (int) (16 * density);
 
         // الأحدث فوق
         for (int i = notes.length() - 1; i >= 0; i--) {
             JSONObject note = notes.optJSONObject(i);
             if (note == null) continue;
 
-            TextView card = new TextView(this);
+            android.graphics.drawable.GradientDrawable background =
+                    new android.graphics.drawable.GradientDrawable();
+            background.setColor(android.graphics.Color.WHITE);
+            background.setCornerRadius(22 * density);
+
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(padding, padding, padding, padding);
+            card.setBackground(background);
+
             String title = note.optString("title");
             String content = note.optString("content");
-            card.setText(title.isEmpty() ? content : title + "\n" + content);
-            card.setTextSize(15);
-            card.setTextColor(getColor(R.color.navy_blue));
-            card.setBackgroundResource(R.drawable.bg_overview);
-            card.setPadding(padding, padding, padding, padding);
 
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.bottomMargin = (int) (8 * density);
+            TextView text = new TextView(this);
+            text.setText(title.isEmpty() ? content : title + "\n" + content);
+            text.setTextSize(15);
+            text.setTextColor(android.graphics.Color.parseColor("#2B2647"));
+            card.addView(text);
+
+            TextView delete = new TextView(this);
+            delete.setText("Delete");
+            delete.setTextSize(13);
+            delete.setTextColor(android.graphics.Color.parseColor("#D64550"));
+            delete.setGravity(android.view.Gravity.END);
+            delete.setPadding(padding, padding / 2, 0, 0);
+            card.addView(delete);
 
             int index = i;
-            card.setOnLongClickListener(v -> {
+            delete.setOnClickListener(v -> {
                 new AlertDialog.Builder(this)
                         .setMessage("Delete this note?")
                         .setPositiveButton("Delete", (dialog, which) -> {
@@ -177,9 +190,12 @@ public class MainActivity extends AppCompatActivity {
                         })
                         .setNegativeButton("Cancel", null)
                         .show();
-                return true;
             });
 
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            params.bottomMargin = (int) (10 * density);
             container.addView(card, params);
         }
     }
